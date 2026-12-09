@@ -4,7 +4,7 @@ Business development intelligence for defense law firms, built from public feder
 
 Which firms defend a company, who they work alongside, and which plaintiff firms are running each mass tort usually lives in people's heads. Most of it is also in public court records. These tools pull it out of [CourtListener](https://www.courtlistener.com/)'s federal docket data and turn it into lists a business development team can use.
 
-**[See the talc example →](https://YOUR-USERNAME.github.io/litigation-intelligence/)**
+**[See the J&J and talc example →](https://bchekijian.github.io/legal-intelligence/)**
 
 ## What it answers
 
@@ -19,7 +19,19 @@ Which firms defend a company, who they work alongside, and which plaintiff firms
 - See which plaintiff firms are driving a litigation your client has been named in
 - Spot plaintiff firms that keep showing up together across mass torts
 
-## Example: J&J Talcum Powder (MDL 2738)
+## Example: who defends Johnson & Johnson
+
+`counsel.py "Johnson & Johnson" --since 2015 --max-dockets 20` across J&J and its subsidiaries (Ethicon, Janssen, DePuy, McNeil, LTL Management) in recent federal product-liability cases:
+
+| Firm | Cases (of 15) |
+|---|---|
+| Barnes & Thornburg LLP | 10 |
+| King & Spalding; Kirkland & Ellis; Locke Lord; Skadden; Tucker Ellis | 2 each |
+| 10 other firms, including Faegre Drinker, Nelson Mullins, and Shook Hardy & Bacon | 1 each |
+
+One firm holds most of the work, with a long tail of national and regional firms. That kind of pattern is what a BD team looks for before pitching. Full results are in [`data/results/jj_defense.json`](data/results/jj_defense.json).
+
+## Example: J&J Talcum Powder (MDL 2738), plaintiff side
 
 `leadership.py map --mdl talc` pulls the court-appointed plaintiff leadership from the MDL's master docket:
 
@@ -67,7 +79,8 @@ API responses are cached in `.cl_cache/`, so repeat runs don't spend your reques
 - `leadership.py`: plaintiff leadership across MDLs
 - `mdls.json`: the MDLs to map (JPML number, name, pending actions)
 - `firm_aliases.json`: hand-curated name variants so one firm isn't counted as several
-- `data/results/`: saved leadership maps
+- `data/results/`: saved results (J&J defense counsel, plus talc, paraquat and Uber leadership maps)
+- `build_page.py`: rebuilds the results page from `data/results/`
 - `docs/`: the results page
 
 ## Limits

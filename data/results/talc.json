@@ -1,0 +1,120 @@
+{
+ "mdl": {
+  "mdl": 2738,
+  "pending": 67115,
+  "must_match": "talc",
+  "name": "J&J Talcum Powder"
+ },
+ "docket": {
+  "id": 295567,
+  "case": "IN RE: Johnson & Johnson Talcum Powder Products Marketing, Sales Practices and Products Liability Litigation",
+  "court": "jpml",
+  "docket_number": "MDL No. 2738",
+  "date": "2016-07-15"
+ },
+ "firms": {
+  "levin sedran and berman": {
+   "display": "LEVIN SEDRAN & BERMAN LLP",
+   "roles": [
+    "steering"
+   ]
+  },
+  "blood hurst and o'rearden": {
+   "display": "Blood Hurst & O'Rearden, LLC",
+   "roles": [
+    "lead",
+    "steering"
+   ]
+  },
+  "motley rice": {
+   "display": "MOTLEY RICE LLC",
+   "roles": [
+    "steering"
+   ]
+  },
+  "whitehead law firm": {
+   "display": "Whitehead Law Firm, L.L.C.",
+   "roles": [
+    "steering"
+   ]
+  },
+  "law offices of eric h weinberg": {
+   "display": "LAW OFFICES OF ERIC H. WEINBERG",
+   "roles": [
+    "steering"
+   ]
+  },
+  "wagner reese": {
+   "display": "WAGNER REESE",
+   "roles": [
+    "steering"
+   ]
+  },
+  "morris bart": {
+   "display": "Morris Bart, LLC",
+   "roles": [
+    "steering"
+   ]
+  },
+  "grant and eisenhofer": {
+   "display": "Grant & Eisenhofer, PA",
+   "roles": [
+    "steering"
+   ]
+  },
+  "milberg coleman bryson phillips grossman": {
+   "display": "Milberg Coleman Bryson Phillips Grossman, PLLC",
+   "roles": [
+    "steering"
+   ]
+  },
+  "lundy": {
+   "display": "Lundy LLP",
+   "roles": [
+    "steering"
+   ]
+  },
+  "napoli shkolnik": {
+   "display": "NSPR Law Service LLC",
+   "roles": [
+    "executive"
+   ]
+  },
+  "golomb legal": {
+   "display": "Golomb Legal, P.C.",
+   "roles": [
+    "executive"
+   ]
+  },
+  "burns charest": {
+   "display": "Burns Charest LLP",
+   "roles": [
+    "executive"
+   ]
+  },
+  "lanier law firm": {
+   "display": "The Lanier Law Firm",
+   "roles": [
+    "executive"
+   ]
+  },
+  "ashcraft and gerel": {
+   "display": "ASHCRAFT AND GEREL LLP",
+   "roles": [
+    "lead"
+   ]
+  },
+  "beasley allen crow methvin portis and miles": {
+   "display": "BEASLEY ALLEN CROW METHVIN PORTIS & MILES PC",
+   "roles": [
+    "lead"
+   ]
+  },
+  "cohen placitella and roth": {
+   "display": "COHEN PLACITELLA & ROTH PC",
+   "roles": [
+    "liaison"
+   ]
+  }
+ }
+}

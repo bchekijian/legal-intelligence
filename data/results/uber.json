@@ -1,0 +1,79 @@
+{
+ "mdl": {
+  "mdl": 3084,
+  "pending": 3078,
+  "must_match": "uber",
+  "name": "Uber Passenger Sexual Assault"
+ },
+ "docket": {
+  "id": 67623498,
+  "case": "IN RE: Uber Technologies, Inc., Passenger Sexual Assault Litigation",
+  "court": "jpml",
+  "docket_number": "MDL No. 3084",
+  "date": "2023-07-14"
+ },
+ "firms": {
+  "walkup melodia kelly and schoenberger": {
+   "display": "Walkup, Melodia, Kelly and Schoenberger, APC",
+   "roles": [
+    "liaison",
+    "steering"
+   ]
+  },
+  "walsh law": {
+   "display": "Walsh Law PLLC",
+   "roles": [
+    "steering"
+   ]
+  },
+  "johnson law group": {
+   "display": "Johnson Law Group",
+   "roles": [
+    "steering"
+   ]
+  },
+  "williams kherkher hart boundas": {
+   "display": "Williams Kherkher Hart Boundas LLP",
+   "roles": [
+    "steering"
+   ]
+  },
+  "simmons hanly conroy": {
+   "display": "Simmons Hanly Conroy LLP",
+   "roles": [
+    "steering"
+   ]
+  },
+  "nigh goldenberg raso and vaughn": {
+   "display": "Nigh Goldenberg Raso & Vaughn",
+   "roles": [
+    "steering"
+   ]
+  },
+  "watts guerra": {
+   "display": "Watts Guerra LLP",
+   "roles": [
+    "steering"
+   ]
+  },
+  "lieff cabraser heimann and bernstein": {
+   "display": "LIEFF CABRASER HEIMANN & BERNSTEIN LLP",
+   "roles": [
+    "lead",
+    "liaison"
+   ]
+  },
+  "peiffer wolf carr kane conway and wise": {
+   "display": "Peiffer Wolf Carr Kane Conway & Wise",
+   "roles": [
+    "lead"
+   ]
+  },
+  "chaffin luhana": {
+   "display": "CHAFFIN LUHANA LLP",
+   "roles": [
+    "lead"
+   ]
+  }
+ }
+}

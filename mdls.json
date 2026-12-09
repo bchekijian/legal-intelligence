@@ -1,0 +1,20 @@
+{
+  "_README": "MDL master dockets. The JPML docket for each MDL carries the court-appointed leadership structure — Lead Counsel, Liaison Counsel, Steering Committee, Executive Committee — with each member's firm. Public, competitively awarded, judge-approved, and cheap to retrieve. 'pending' is actions pending per JPML statistics, March 2026, used to test whether leadership composition predicts eventual size. 'must_match' is a keyword the returned case name MUST contain — a wrong docket is rejected rather than silently used, which is exactly what went wrong last attempt.",
+
+  "talc":         {"mdl": 2738, "pending": 67115, "must_match": "talc",         "name": "J&J Talcum Powder"},
+  "hernia_mesh":  {"mdl": 2846, "pending": 23695, "must_match": "hernia",       "name": "Davol/Bard Hernia Mesh"},
+  "afff_pfas":    {"mdl": 2873, "pending": 15220, "must_match": "film-forming", "name": "Aqueous Film-Forming Foams"},
+  "hair_relaxer": {"mdl": 3060, "pending": 11440, "must_match": "relaxer",      "name": "Hair Relaxer"},
+  "ppi":          {"mdl": 2789, "pending": 11322, "must_match": "proton",       "name": "Proton-Pump Inhibitor II"},
+  "bair_hugger":  {"mdl": 2666, "pending": 8535,  "must_match": "bair",         "name": "Bair Hugger"},
+  "ivc_cook":     {"mdl": 2570, "pending": 6750,  "must_match": "ivc",          "name": "Cook Medical IVC Filters"},
+  "paraquat":     {"mdl": 3004, "pending": 6509,  "must_match": "paraquat",     "name": "Paraquat"},
+  "paragard":     {"mdl": 2974, "pending": 3926,  "must_match": "paragard",     "name": "Paragard IUD"},
+  "roundup":      {"mdl": 2741, "pending": 3887,  "must_match": "roundup",      "name": "Roundup"},
+  "depo_provera": {"mdl": 3140, "pending": 3769,  "must_match": "depo",         "name": "Depo-Provera"},
+  "glp1":         {"mdl": 3094, "pending": 3363,  "must_match": "peptide",      "name": "GLP-1 Receptor Agonists"},
+  "uber":         {"mdl": 3084, "pending": 3078,  "must_match": "uber",         "name": "Uber Passenger Sexual Assault"},
+  "powerport":    {"mdl": 3081, "pending": 3000,  "must_match": "port catheter","name": "Bard PowerPort"},
+  "exactech":     {"mdl": 3044, "pending": 2500,  "must_match": "exactech",     "name": "Exactech Implants"},
+  "cpap":         {"mdl": 3014, "pending": 2000,  "must_match": "cpap",         "name": "Philips CPAP"}
+}

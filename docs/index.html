@@ -35,6 +35,12 @@
   table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
   th, td { text-align:left; padding:10px 14px; border-bottom:1px solid var(--line); font-size:14px; }
   th { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+  .featured + .featured { margin-top:24px; }
+  .defense { border:none; }
+  .defense td { padding:7px 10px; }
+  .num { text-align:right; width:60px; font-variant-numeric:tabular-nums; }
+  .barcell { width:40%; }
+  .bar { height:10px; background:var(--accent); border-radius:2px; opacity:.85; }
   .use li { margin-bottom:6px; }
   footer { color:var(--muted); font-size:13px; border-top:1px solid var(--line); padding-top:18px; }
   footer a { color:var(--accent); }
@@ -44,12 +50,21 @@
 <body>
 <main>
   <h1>Litigation Intelligence</h1>
-  <p class="lede">Who leads the plaintiff side of major mass torts, pulled from court-appointed leadership
-  on federal MDL master dockets. Built for defense-firm business development.</p>
+  <p class="lede">Which firms defend a company, and who leads the plaintiff side of major mass torts,
+  pulled from public federal court records. Built for defense-firm business development.</p>
 
   
     <section class="featured">
-      <div class="eyebrow">Example</div>
+      <div class="eyebrow">Defense side</div>
+      <h2>Who defends Johnson &amp; Johnson</h2>
+      <p class="case">Firms appearing for J&amp;J and its subsidiaries (Ethicon, Janssen, DePuy, McNeil, LTL Management)
+      as defendants in 15 recent federal product-liability cases, 2015 onward. Sample of the 20 most recent dockets.</p>
+      <table class="defense"><thead><tr><th>Firm</th><th class="num">Cases</th><th></th></tr></thead><tbody><tr><td>Barnes &amp; Thornburg LLP</td><td class="num">10</td><td class="barcell"><div class="bar" style="width:100%"></div></td></tr><tr><td>King &amp; Spalding LLP</td><td class="num">2</td><td class="barcell"><div class="bar" style="width:20%"></div></td></tr><tr><td>Kirkland &amp; Ellis LLP</td><td class="num">2</td><td class="barcell"><div class="bar" style="width:20%"></div></td></tr><tr><td>Locke Lord LLP</td><td class="num">2</td><td class="barcell"><div class="bar" style="width:20%"></div></td></tr><tr><td>Skadden, Arps, Slate, Meagher &amp; Flom LLP</td><td class="num">2</td><td class="barcell"><div class="bar" style="width:20%"></div></td></tr><tr><td>Tucker Ellis LLP</td><td class="num">2</td><td class="barcell"><div class="bar" style="width:20%"></div></td></tr><tr><td>Ballard Spahr LLP</td><td class="num">1</td><td class="barcell"><div class="bar" style="width:10%"></div></td></tr><tr><td>Butler Snow LLP</td><td class="num">1</td><td class="barcell"><div class="bar" style="width:10%"></div></td></tr><tr><td>Campbell Conroy &amp; O&#x27;Neil P.C.</td><td class="num">1</td><td class="barcell"><div class="bar" style="width:10%"></div></td></tr><tr><td>Ellis &amp; Winters LLP</td><td class="num">1</td><td class="barcell"><div class="bar" style="width:10%"></div></td></tr><tr><td>Faegre Drinker Biddle &amp; Reath LLP</td><td class="num">1</td><td class="barcell"><div class="bar" style="width:10%"></div></td></tr><tr><td>Irwin Fritchie Urquhart &amp; Moore LLC</td><td class="num">1</td><td class="barcell"><div class="bar" style="width:10%"></div></td></tr><tr><td>Leake &amp; Andersson LLP</td><td class="num">1</td><td class="barcell"><div class="bar" style="width:10%"></div></td></tr><tr><td>Nelson Mullins Riley &amp; Scarborough LLP</td><td class="num">1</td><td class="barcell"><div class="bar" style="width:10%"></div></td></tr><tr><td>Shook Hardy &amp; Bacon LLP</td><td class="num">1</td><td class="barcell"><div class="bar" style="width:10%"></div></td></tr><tr><td>Venable LLP</td><td class="num">1</td><td class="barcell"><div class="bar" style="width:10%"></div></td></tr></tbody></table>
+    </section>
+
+  
+    <section class="featured">
+      <div class="eyebrow">Plaintiff side</div>
       <h2>J&amp;J Talcum Powder</h2>
       <div class="meta">
         <div><span>MDL</span>2738</div>
@@ -83,7 +98,7 @@
     <ul>
       <li>See which plaintiff firms are driving a litigation a client has been named in.</li>
       <li>Track which plaintiff firms keep taking leadership roles together across torts.</li>
-      <li>Pair with the defense-side tools in the repo to see which firms hold a company's defense work.</li>
+      <li>See which firms hold a company's defense work, and how concentrated it is, before pitching it.</li>
     </ul>
   </section>
 

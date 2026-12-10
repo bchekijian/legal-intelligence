@@ -1,0 +1,83 @@
+{
+  "_README": "Background shown on the explorer page for each MDL in mdls.json. Keys match mdls.json. Edit freely; build_page.py reads this file.",
+  "talc": {
+    "sector": "Consumer product",
+    "defendants": ["Johnson & Johnson"],
+    "summary": "Claims that talc-based body powders caused ovarian cancer and mesothelioma."
+  },
+  "hernia_mesh": {
+    "sector": "Medical device",
+    "defendants": ["C.R. Bard (BD)", "Davol"],
+    "summary": "Claims that polypropylene hernia mesh products were defectively designed and caused injury."
+  },
+  "afff_pfas": {
+    "sector": "Chemical / environmental",
+    "defendants": ["3M", "DuPont", "Chemours", "Tyco Fire Products"],
+    "summary": "PFAS contamination and personal-injury claims tied to firefighting foam."
+  },
+  "hair_relaxer": {
+    "sector": "Consumer product",
+    "defendants": ["L'Oréal", "Revlon"],
+    "summary": "Claims that chemical hair straighteners caused uterine and other cancers."
+  },
+  "ppi": {
+    "sector": "Pharmaceutical",
+    "defendants": ["AstraZeneca", "Procter & Gamble", "Pfizer", "Takeda"],
+    "summary": "Claims that heartburn drugs such as Nexium and Prilosec caused kidney injury."
+  },
+  "bair_hugger": {
+    "sector": "Medical device",
+    "defendants": ["3M"],
+    "summary": "Claims that forced-air surgical warming blankets caused infections after joint replacements."
+  },
+  "ivc_cook": {
+    "sector": "Medical device",
+    "defendants": ["Cook Medical"],
+    "summary": "Claims that retrievable IVC blood-clot filters fractured, migrated or perforated."
+  },
+  "paraquat": {
+    "sector": "Chemical / environmental",
+    "defendants": ["Syngenta", "Chevron"],
+    "summary": "Claims that exposure to the herbicide paraquat caused Parkinson's disease."
+  },
+  "paragard": {
+    "sector": "Medical device",
+    "defendants": ["Teva", "CooperSurgical"],
+    "summary": "Claims that the copper IUD's arms broke during removal."
+  },
+  "roundup": {
+    "sector": "Chemical / environmental",
+    "defendants": ["Monsanto (Bayer)"],
+    "summary": "Claims that the glyphosate weedkiller caused non-Hodgkin lymphoma."
+  },
+  "depo_provera": {
+    "sector": "Pharmaceutical",
+    "defendants": ["Pfizer"],
+    "summary": "Claims that the contraceptive injection caused meningioma brain tumors."
+  },
+  "glp1": {
+    "sector": "Pharmaceutical",
+    "defendants": ["Novo Nordisk", "Eli Lilly"],
+    "summary": "Claims that diabetes and weight-loss drugs such as Ozempic and Mounjaro caused gastrointestinal injuries."
+  },
+  "uber": {
+    "sector": "Other",
+    "defendants": ["Uber"],
+    "summary": "Claims that Uber failed to protect passengers from sexual assault by drivers."
+  },
+  "powerport": {
+    "sector": "Medical device",
+    "defendants": ["C.R. Bard (BD)"],
+    "summary": "Claims that implanted port catheters fractured or caused infections and clots."
+  },
+  "exactech": {
+    "sector": "Medical device",
+    "defendants": ["Exactech"],
+    "summary": "Claims that defective packaging caused hip, knee and ankle implants to fail early."
+  },
+  "cpap": {
+    "sector": "Medical device",
+    "defendants": ["Philips"],
+    "summary": "Claims tied to recalled sleep-apnea machines whose sound-dampening foam degraded."
+  }
+}

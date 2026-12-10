@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Litigation Intelligence</title>
+<style>
+  :root { --ink:#15202b; --muted:#5d6876; --line:#e2e5e9; --bg:#f6f6f3; --card:#fff;
+          --accent:#1f4e79; --accent-soft:#e8eef5; --gold:#a9792b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  header { background:var(--ink); color:#fff; }
+  .bar-in { max-width:1040px; margin:0 auto; padding:18px 24px; display:flex; align-items:center; gap:24px; }
+  .brand { font-family:Georgia,"Times New Roman",serif; font-size:21px; color:#fff; white-space:nowrap; }
+  .brand:hover { text-decoration:none; }
+  .search { position:relative; flex:1; max-width:520px; margin-left:auto; }
+  .search input { width:100%; padding:10px 14px; border-radius:6px; border:1px solid #33404d;
+                  background:#1f2c39; color:#fff; font-size:15px; }
+  .search input::placeholder { color:#93a0ad; }
+  .results { position:absolute; top:44px; left:0; right:0; background:#fff; color:var(--ink);
+             border:1px solid var(--line); border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.12);
+             max-height:420px; overflow:auto; z-index:10; display:none; }
+  .results a { display:block; padding:9px 14px; color:var(--ink); border-bottom:1px solid var(--line); }
+  .results a:hover, .results a.active { background:var(--accent-soft); text-decoration:none; }
+  .results .kind { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-right:8px; }
+  .results .empty { padding:12px 14px; color:var(--muted); }
+  main { max-width:1040px; margin:0 auto; padding:32px 24px 64px; }
+  h1 { font-family:Georgia,serif; font-weight:normal; font-size:32px; margin:0 0 6px; }
+  h2 { font-family:Georgia,serif; font-weight:normal; font-size:24px; margin:0 0 12px; }
+  h3 { font-size:13px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); margin:0 0 12px; }
+  .lede { color:var(--muted); font-size:16px; max-width:720px; margin:0 0 26px; }
+  .crumb { font-size:13px; color:var(--muted); margin-bottom:10px; }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:30px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px 16px; }
+  .stat b { display:block; font-size:24px; }
+  .stat span { font-size:12px; color:var(--muted); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:24px; margin-bottom:22px; }
+  .filters { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+  .filters button { border:1px solid var(--line); background:#fff; border-radius:999px; padding:5px 12px;
+                    font-size:13px; cursor:pointer; color:var(--ink); }
+  .filters button.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:10px 10px; border-bottom:1px solid var(--line); font-size:14px; vertical-align:top; }
+  th { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; font-weight:600; }
+  tr.row { cursor:pointer; }
+  tr.row:hover td { background:#fafbfc; }
+  .num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .sub { color:var(--muted); font-size:13px; }
+  .badge { display:inline-block; font-size:11px; padding:2px 8px; border-radius:4px; margin:2px 4px 2px 0;
+           background:var(--accent-soft); color:var(--accent); font-weight:600; white-space:nowrap; }
+  .badge.gold { background:#f6eedf; color:var(--gold); }
+  .bar { height:8px; background:var(--accent); border-radius:2px; opacity:.85; }
+  .barwrap { width:120px; display:inline-block; vertical-align:middle; margin-left:10px; background:#eef0f3; border-radius:2px; }
+  .meta { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:14px 0 18px; }
+  .meta div { font-size:19px; font-weight:600; }
+  .meta span { display:block; font-size:12px; font-weight:normal; color:var(--muted); }
+  .role { padding:14px 0; border-top:1px solid var(--line); }
+  .role-name { font-weight:600; margin-bottom:8px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { background:var(--accent-soft); border-radius:4px; padding:4px 10px; font-size:13px; color:var(--ink); }
+  .chip:hover { background:#d9e3ee; text-decoration:none; }
+  .grid2 { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  .mini { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:18px; display:block; color:var(--ink); }
+  .mini:hover { border-color:var(--accent); text-decoration:none; }
+  .mini .t { font-weight:600; }
+  code { background:#eef0f3; padding:2px 6px; border-radius:4px; font-size:13px; }
+  .note { background:#fbf8f1; border:1px solid #efe4cc; border-radius:8px; padding:14px 16px; font-size:14px; color:#5a4a2a; }
+  footer { max-width:1040px; margin:0 auto; padding:0 24px 40px; color:var(--muted); font-size:13px; }
+  @media (max-width:720px) { .stats, .meta { grid-template-columns:repeat(2,1fr); } .grid2 { grid-template-columns:1fr; }
+    .bar-in { flex-wrap:wrap; } .search { max-width:none; } .hide-sm { display:none; } }
+</style>
+</head>
+<body>
+<header><div class="bar-in">
+  <a class="brand" href="#/">Litigation Intelligence</a>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search a litigation, company or law firm…" autocomplete="off">
+    <div class="results" id="results"></div>
+  </div>
+</div></header>
+<main id="app"></main>
+<footer>
+  Data: <a href="https://www.courtlistener.com/">CourtListener</a> (Free Law Project) federal court records and JPML master dockets.
+  Pending-action counts from JPML statistics, March 2026. The public archive is incomplete, so counts are a floor, not a census.
+  Built with Claude by Berj Chekijian.
+</footer>
+<script>
+const DATA = {"litigations": [{"slug": "talc", "name": "J&J Talcum Powder", "mdl": 2738, "pending": 67115, "sector": "Consumer product", "summary": "Claims that talc-based body powders caused ovarian cancer and mesothelioma.", "defendants": [{"name": "Johnson & Johnson", "slug": "johnson-johnson"}], "leadership": {"case": "IN RE: Johnson & Johnson Talcum Powder Products Marketing, Sales Practices and Products Liability Litigation", "opened": "2016-07-15", "roles": {"steering": ["levin-sedran-and-berman", "blood-hurst-and-o-rearden", "motley-rice", "whitehead-law-firm-l-l-c", "law-offices-of-eric-h-weinberg", "wagner-reese", "morris-bart", "grant-and-eisenhofer", "milberg-coleman-bryson-phillips-grossman", "lundy"], "lead": ["blood-hurst-and-o-rearden", "ashcraft-and-gerel", "beasley-allen-law-firm"], "executive": ["napoli-shkolnik", "golomb-legal-p-c", "burns-charest", "lanier-law-firm"], "liaison": ["cohen-placitella-and-roth"]}, "count": 17}}, {"slug": "hernia_mesh", "name": "Davol/Bard Hernia Mesh", "mdl": 2846, "pending": 23695, "sector": "Medical device", "summary": "Claims that polypropylene hernia mesh products were defectively designed and caused injury.", "defendants": [{"name": "C.R. Bard (BD)", "slug": "c-r-bard-bd"}, {"name": "Davol", "slug": "davol"}], "leadership": null}, {"slug": "afff_pfas", "name": "Aqueous Film-Forming Foams", "mdl": 2873, "pending": 15220, "sector": "Chemical / environmental", "summary": "PFAS contamination and personal-injury claims tied to firefighting foam.", "defendants": [{"name": "3M", "slug": "3m"}, {"name": "DuPont", "slug": "dupont"}, {"name": "Chemours", "slug": "chemours"}, {"name": "Tyco Fire Products", "slug": "tyco-fire-products"}], "leadership": null}, {"slug": "hair_relaxer", "name": "Hair Relaxer", "mdl": 3060, "pending": 11440, "sector": "Consumer product", "summary": "Claims that chemical hair straighteners caused uterine and other cancers.", "defendants": [{"name": "L'Oréal", "slug": "l-or-al"}, {"name": "Revlon", "slug": "revlon"}], "leadership": null}, {"slug": "ppi", "name": "Proton-Pump Inhibitor II", "mdl": 2789, "pending": 11322, "sector": "Pharmaceutical", "summary": "Claims that heartburn drugs such as Nexium and Prilosec caused kidney injury.", "defendants": [{"name": "AstraZeneca", "slug": "astrazeneca"}, {"name": "Procter & Gamble", "slug": "procter-gamble"}, {"name": "Pfizer", "slug": "pfizer"}, {"name": "Takeda", "slug": "takeda"}], "leadership": null}, {"slug": "bair_hugger", "name": "Bair Hugger", "mdl": 2666, "pending": 8535, "sector": "Medical device", "summary": "Claims that forced-air surgical warming blankets caused infections after joint replacements.", "defendants": [{"name": "3M", "slug": "3m"}], "leadership": null}, {"slug": "ivc_cook", "name": "Cook Medical IVC Filters", "mdl": 2570, "pending": 6750, "sector": "Medical device", "summary": "Claims that retrievable IVC blood-clot filters fractured, migrated or perforated.", "defendants": [{"name": "Cook Medical", "slug": "cook-medical"}], "leadership": null}, {"slug": "paraquat", "name": "Paraquat", "mdl": 3004, "pending": 6509, "sector": "Chemical / environmental", "summary": "Claims that exposure to the herbicide paraquat caused Parkinson's disease.", "defendants": [{"name": "Syngenta", "slug": "syngenta"}, {"name": "Chevron", "slug": "chevron"}], "leadership": {"case": "IN RE: Paraquat Products Liability Litigation", "opened": "2021-04-07", "roles": {"executive": ["wagstaff-law-firm", "watts-guerra", "heniger-garrison-and-davis", "schneider-wallace-cottrell-konecky", "torhoerman-law", "cates-law-firm", "beasley-allen-law-firm", "levin-papantonio-rafferty", "lamacchia-law", "nigh-goldenberg-raso-and-vaughn", "weisman-kennedy-and-berris", "chaffin-luhana", "dicello-levitt"], "lead": ["walkup-melodia-kelly-and-schoenberger", "meyers-and-flowers"]}, "count": 15}}, {"slug": "paragard", "name": "Paragard IUD", "mdl": 2974, "pending": 3926, "sector": "Medical device", "summary": "Claims that the copper IUD's arms broke during removal.", "defendants": [{"name": "Teva", "slug": "teva"}, {"name": "CooperSurgical", "slug": "coopersurgical"}], "leadership": null}, {"slug": "roundup", "name": "Roundup", "mdl": 2741, "pending": 3887, "sector": "Chemical / environmental", "summary": "Claims that the glyphosate weedkiller caused non-Hodgkin lymphoma.", "defendants": [{"name": "Monsanto (Bayer)", "slug": "monsanto-bayer"}], "leadership": null}, {"slug": "depo_provera", "name": "Depo-Provera", "mdl": 3140, "pending": 3769, "sector": "Pharmaceutical", "summary": "Claims that the contraceptive injection caused meningioma brain tumors.", "defendants": [{"name": "Pfizer", "slug": "pfizer"}], "leadership": null}, {"slug": "glp1", "name": "GLP-1 Receptor Agonists", "mdl": 3094, "pending": 3363, "sector": "Pharmaceutical", "summary": "Claims that diabetes and weight-loss drugs such as Ozempic and Mounjaro caused gastrointestinal injuries.", "defendants": [{"name": "Novo Nordisk", "slug": "novo-nordisk"}, {"name": "Eli Lilly", "slug": "eli-lilly"}], "leadership": null}, {"slug": "uber", "name": "Uber Passenger Sexual Assault", "mdl": 3084, "pending": 3078, "sector": "Other", "summary": "Claims that Uber failed to protect passengers from sexual assault by drivers.", "defendants": [{"name": "Uber", "slug": "uber"}], "leadership": {"case": "IN RE: Uber Technologies, Inc., Passenger Sexual Assault Litigation", "opened": "2023-07-14", "roles": {"liaison": ["walkup-melodia-kelly-and-schoenberger", "lieff-cabraser-heimann-and-bernstein"], "steering": ["walkup-melodia-kelly-and-schoenberger", "walsh-law", "johnson-law-group", "williams-kherkher-hart-boundas", "simmons-hanly-conroy", "nigh-goldenberg-raso-and-vaughn", "watts-guerra"], "lead": ["lieff-cabraser-heimann-and-bernstein", "peiffer-wolf-carr-kane-conway-and-wise", "chaffin-luhana"]}, "count": 10}}, {"slug": "powerport", "name": "Bard PowerPort", "mdl": 3081, "pending": 3000, "sector": "Medical device", "summary": "Claims that implanted port catheters fractured or caused infections and clots.", "defendants": [{"name": "C.R. Bard (BD)", "slug": "c-r-bard-bd"}], "leadership": null}, {"slug": "exactech", "name": "Exactech Implants", "mdl": 3044, "pending": 2500, "sector": "Medical device", "summary": "Claims that defective packaging caused hip, knee and ankle implants to fail early.", "defendants": [{"name": "Exactech", "slug": "exactech"}], "leadership": null}, {"slug": "cpap", "name": "Philips CPAP", "mdl": 3014, "pending": 2000, "sector": "Medical device", "summary": "Claims tied to recalled sleep-apnea machines whose sound-dampening foam degraded.", "defendants": [{"name": "Philips", "slug": "philips"}], "leadership": null}], "companies": {"johnson-johnson": {"slug": "johnson-johnson", "name": "Johnson & Johnson", "mdls": ["talc"], "defense": {"cases": 15, "note": "Includes subsidiaries Ethicon, Janssen, DePuy, McNeil and LTL Management. Sample of the 20 most recent federal product-liability dockets, 2015 onward.", "firms": [{"firm": "barnes-and-thornburg", "cases": 10}, {"firm": "king-and-spalding", "cases": 2}, {"firm": "kirkland-and-ellis", "cases": 2}, {"firm": "locke-lord", "cases": 2}, {"firm": "skadden-arps-slate-meagher-and-flom", "cases": 2}, {"firm": "tucker-ellis", "cases": 2}, {"firm": "ballard-spahr", "cases": 1}, {"firm": "butler-snow", "cases": 1}, {"firm": "campbell-conroy-and-o-neil-p-c", "cases": 1}, {"firm": "ellis-and-winters", "cases": 1}, {"firm": "faegre-drinker-biddle-and-reath", "cases": 1}, {"firm": "irwin-fritchie-urquhart-and-moore", "cases": 1}, {"firm": "leake-and-andersson", "cases": 1}, {"firm": "nelson-mullins-riley-and-scarborough", "cases": 1}, {"firm": "shook-hardy-and-bacon", "cases": 1}, {"firm": "venable", "cases": 1}]}}, "c-r-bard-bd": {"slug": "c-r-bard-bd", "name": "C.R. Bard (BD)", "mdls": ["hernia_mesh", "powerport"], "defense": null}, "davol": {"slug": "davol", "name": "Davol", "mdls": ["hernia_mesh"], "defense": null}, "3m": {"slug": "3m", "name": "3M", "mdls": ["afff_pfas", "bair_hugger"], "defense": null}, "dupont": {"slug": "dupont", "name": "DuPont", "mdls": ["afff_pfas"], "defense": null}, "chemours": {"slug": "chemours", "name": "Chemours", "mdls": ["afff_pfas"], "defense": null}, "tyco-fire-products": {"slug": "tyco-fire-products", "name": "Tyco Fire Products", "mdls": ["afff_pfas"], "defense": null}, "l-or-al": {"slug": "l-or-al", "name": "L'Oréal", "mdls": ["hair_relaxer"], "defense": null}, "revlon": {"slug": "revlon", "name": "Revlon", "mdls": ["hair_relaxer"], "defense": null}, "astrazeneca": {"slug": "astrazeneca", "name": "AstraZeneca", "mdls": ["ppi"], "defense": null}, "procter-gamble": {"slug": "procter-gamble", "name": "Procter & Gamble", "mdls": ["ppi"], "defense": null}, "pfizer": {"slug": "pfizer", "name": "Pfizer", "mdls": ["ppi", "depo_provera"], "defense": null}, "takeda": {"slug": "takeda", "name": "Takeda", "mdls": ["ppi"], "defense": null}, "cook-medical": {"slug": "cook-medical", "name": "Cook Medical", "mdls": ["ivc_cook"], "defense": null}, "syngenta": {"slug": "syngenta", "name": "Syngenta", "mdls": ["paraquat"], "defense": null}, "chevron": {"slug": "chevron", "name": "Chevron", "mdls": ["paraquat"], "defense": null}, "teva": {"slug": "teva", "name": "Teva", "mdls": ["paragard"], "defense": null}, "coopersurgical": {"slug": "coopersurgical", "name": "CooperSurgical", "mdls": ["paragard"], "defense": null}, "monsanto-bayer": {"slug": "monsanto-bayer", "name": "Monsanto (Bayer)", "mdls": ["roundup"], "defense": null}, "novo-nordisk": {"slug": "novo-nordisk", "name": "Novo Nordisk", "mdls": ["glp1"], "defense": null}, "eli-lilly": {"slug": "eli-lilly", "name": "Eli Lilly", "mdls": ["glp1"], "defense": null}, "uber": {"slug": "uber", "name": "Uber", "mdls": ["uber"], "defense": null}, "exactech": {"slug": "exactech", "name": "Exactech", "mdls": ["exactech"], "defense": null}, "philips": {"slug": "philips", "name": "Philips", "mdls": ["cpap"], "defense": null}}, "firms": {"levin-sedran-and-berman": {"key": "levin-sedran-and-berman", "name": "Levin Sedran & Berman LLP", "defense": [], "leadership": [{"mdl": "talc", "roles": ["steering"]}]}, "blood-hurst-and-o-rearden": {"key": "blood-hurst-and-o-rearden", "name": "Blood Hurst & O'Rearden, LLC", "defense": [], "leadership": [{"mdl": "talc", "roles": ["lead", "steering"]}]}, "motley-rice": {"key": "motley-rice", "name": "Motley Rice LLC", "defense": [], "leadership": [{"mdl": "talc", "roles": ["steering"]}]}, "whitehead-law-firm-l-l-c": {"key": "whitehead-law-firm-l-l-c", "name": "Whitehead Law Firm, L.L.C.", "defense": [], "leadership": [{"mdl": "talc", "roles": ["steering"]}]}, "law-offices-of-eric-h-weinberg": {"key": "law-offices-of-eric-h-weinberg", "name": "Law Offices of Eric H. Weinberg", "defense": [], "leadership": [{"mdl": "talc", "roles": ["steering"]}]}, "wagner-reese": {"key": "wagner-reese", "name": "Wagner Reese LLP", "defense": [], "leadership": [{"mdl": "talc", "roles": ["steering"]}]}, "morris-bart": {"key": "morris-bart", "name": "Morris Bart LLC", "defense": [], "leadership": [{"mdl": "talc", "roles": ["steering"]}]}, "grant-and-eisenhofer": {"key": "grant-and-eisenhofer", "name": "Grant & Eisenhofer, PA", "defense": [], "leadership": [{"mdl": "talc", "roles": ["steering"]}]}, "milberg-coleman-bryson-phillips-grossman": {"key": "milberg-coleman-bryson-phillips-grossman", "name": "Milberg Coleman Bryson Phillips Grossman PLLC", "defense": [], "leadership": [{"mdl": "talc", "roles": ["steering"]}]}, "lundy": {"key": "lundy", "name": "Lundy LLP", "defense": [], "leadership": [{"mdl": "talc", "roles": ["steering"]}]}, "napoli-shkolnik": {"key": "napoli-shkolnik", "name": "Napoli Shkolnik PLLC", "defense": [], "leadership": [{"mdl": "talc", "roles": ["executive"]}]}, "golomb-legal-p-c": {"key": "golomb-legal-p-c", "name": "Golomb Legal, P.C.", "defense": [], "leadership": [{"mdl": "talc", "roles": ["executive"]}]}, "burns-charest": {"key": "burns-charest", "name": "Burns Charest LLP", "defense": [], "leadership": [{"mdl": "talc", "roles": ["executive"]}]}, "lanier-law-firm": {"key": "lanier-law-firm", "name": "The Lanier Law Firm PC", "defense": [], "leadership": [{"mdl": "talc", "roles": ["executive"]}]}, "ashcraft-and-gerel": {"key": "ashcraft-and-gerel", "name": "Ashcraft & Gerel LLP", "defense": [], "leadership": [{"mdl": "talc", "roles": ["lead"]}]}, "beasley-allen-law-firm": {"key": "beasley-allen-law-firm", "name": "Beasley Allen Law Firm", "defense": [], "leadership": [{"mdl": "talc", "roles": ["lead"]}, {"mdl": "paraquat", "roles": ["executive"]}]}, "cohen-placitella-and-roth": {"key": "cohen-placitella-and-roth", "name": "Cohen Placitella & Roth PC", "defense": [], "leadership": [{"mdl": "talc", "roles": ["liaison"]}]}, "wagstaff-law-firm": {"key": "wagstaff-law-firm", "name": "Wagstaff Law Firm, PC", "defense": [], "leadership": [{"mdl": "paraquat", "roles": ["executive"]}]}, "watts-guerra": {"key": "watts-guerra", "name": "Watts Guerra LLP", "defense": [], "leadership": [{"mdl": "paraquat", "roles": ["executive"]}, {"mdl": "uber", "roles": ["steering"]}]}, "heniger-garrison-and-davis": {"key": "heniger-garrison-and-davis", "name": "Heniger Garrison & Davis LLC", "defense": [], "leadership": [{"mdl": "paraquat", "roles": ["executive"]}]}, "schneider-wallace-cottrell-konecky": {"key": "schneider-wallace-cottrell-konecky", "name": "Schneider Wallace Cottrell Konecky LLP", "defense": [], "leadership": [{"mdl": "paraquat", "roles": ["executive"]}]}, "torhoerman-law": {"key": "torhoerman-law", "name": "Torhoerman Law LLC", "defense": [], "leadership": [{"mdl": "paraquat", "roles": ["executive"]}]}, "cates-law-firm": {"key": "cates-law-firm", "name": "The Cates Law Firm", "defense": [], "leadership": [{"mdl": "paraquat", "roles": ["executive"]}]}, "levin-papantonio-rafferty": {"key": "levin-papantonio-rafferty", "name": "Levin Papantonio Rafferty", "defense": [], "leadership": [{"mdl": "paraquat", "roles": ["executive"]}]}, "lamacchia-law": {"key": "lamacchia-law", "name": "LaMacchia Law, PC", "defense": [], "leadership": [{"mdl": "paraquat", "roles": ["executive"]}]}, "nigh-goldenberg-raso-and-vaughn": {"key": "nigh-goldenberg-raso-and-vaughn", "name": "Nigh Goldenberg Raso & Vaughn", "defense": [], "leadership": [{"mdl": "paraquat", "roles": ["executive"]}, {"mdl": "uber", "roles": ["steering"]}]}, "weisman-kennedy-and-berris": {"key": "weisman-kennedy-and-berris", "name": "Weisman, Kennedy & Berris", "defense": [], "leadership": [{"mdl": "paraquat", "roles": ["executive"]}]}, "chaffin-luhana": {"key": "chaffin-luhana", "name": "Chaffin Luhana LLP", "defense": [], "leadership": [{"mdl": "paraquat", "roles": ["executive"]}, {"mdl": "uber", "roles": ["lead"]}]}, "dicello-levitt": {"key": "dicello-levitt", "name": "DiCello Levitt LLP", "defense": [], "leadership": [{"mdl": "paraquat", "roles": ["executive"]}]}, "walkup-melodia-kelly-and-schoenberger": {"key": "walkup-melodia-kelly-and-schoenberger", "name": "Walkup, Melodia, Kelly & Schoenberger", "defense": [], "leadership": [{"mdl": "paraquat", "roles": ["lead"]}, {"mdl": "uber", "roles": ["liaison", "steering"]}]}, "meyers-and-flowers": {"key": "meyers-and-flowers", "name": "Meyers & Flowers, LLC", "defense": [], "leadership": [{"mdl": "paraquat", "roles": ["lead"]}]}, "walsh-law": {"key": "walsh-law", "name": "Walsh Law PLLC", "defense": [], "leadership": [{"mdl": "uber", "roles": ["steering"]}]}, "johnson-law-group": {"key": "johnson-law-group", "name": "Johnson Law Group", "defense": [], "leadership": [{"mdl": "uber", "roles": ["steering"]}]}, "williams-kherkher-hart-boundas": {"key": "williams-kherkher-hart-boundas", "name": "Williams Kherkher Hart Boundas LLP", "defense": [], "leadership": [{"mdl": "uber", "roles": ["steering"]}]}, "simmons-hanly-conroy": {"key": "simmons-hanly-conroy", "name": "Simmons Hanly Conroy LLP", "defense": [], "leadership": [{"mdl": "uber", "roles": ["steering"]}]}, "lieff-cabraser-heimann-and-bernstein": {"key": "lieff-cabraser-heimann-and-bernstein", "name": "Lieff Cabraser Heimann & Bernstein LLP", "defense": [], "leadership": [{"mdl": "uber", "roles": ["lead", "liaison"]}]}, "peiffer-wolf-carr-kane-conway-and-wise": {"key": "peiffer-wolf-carr-kane-conway-and-wise", "name": "Peiffer Wolf Carr Kane Conway & Wise", "defense": [], "leadership": [{"mdl": "uber", "roles": ["lead"]}]}, "barnes-and-thornburg": {"key": "barnes-and-thornburg", "name": "Barnes & Thornburg LLP", "defense": [{"company": "johnson-johnson", "cases": 10}], "leadership": []}, "king-and-spalding": {"key": "king-and-spalding", "name": "King & Spalding LLP", "defense": [{"company": "johnson-johnson", "cases": 2}], "leadership": []}, "kirkland-and-ellis": {"key": "kirkland-and-ellis", "name": "Kirkland & Ellis LLP", "defense": [{"company": "johnson-johnson", "cases": 2}], "leadership": []}, "locke-lord": {"key": "locke-lord", "name": "Locke Lord LLP", "defense": [{"company": "johnson-johnson", "cases": 2}], "leadership": []}, "skadden-arps-slate-meagher-and-flom": {"key": "skadden-arps-slate-meagher-and-flom", "name": "Skadden, Arps, Slate, Meagher & Flom LLP", "defense": [{"company": "johnson-johnson", "cases": 2}], "leadership": []}, "tucker-ellis": {"key": "tucker-ellis", "name": "Tucker Ellis LLP", "defense": [{"company": "johnson-johnson", "cases": 2}], "leadership": []}, "ballard-spahr": {"key": "ballard-spahr", "name": "Ballard Spahr LLP", "defense": [{"company": "johnson-johnson", "cases": 1}], "leadership": []}, "butler-snow": {"key": "butler-snow", "name": "Butler Snow LLP", "defense": [{"company": "johnson-johnson", "cases": 1}], "leadership": []}, "campbell-conroy-and-o-neil-p-c": {"key": "campbell-conroy-and-o-neil-p-c", "name": "Campbell Conroy & O'Neil P.C.", "defense": [{"company": "johnson-johnson", "cases": 1}], "leadership": []}, "ellis-and-winters": {"key": "ellis-and-winters", "name": "Ellis & Winters, LLP", "defense": [{"company": "johnson-johnson", "cases": 1}], "leadership": []}, "faegre-drinker-biddle-and-reath": {"key": "faegre-drinker-biddle-and-reath", "name": "Faegre Drinker Biddle & Reath LLP", "defense": [{"company": "johnson-johnson", "cases": 1}], "leadership": []}, "irwin-fritchie-urquhart-and-moore": {"key": "irwin-fritchie-urquhart-and-moore", "name": "Irwin Fritchie Urquhart & Moore LLC", "defense": [{"company": "johnson-johnson", "cases": 1}], "leadership": []}, "leake-and-andersson": {"key": "leake-and-andersson", "name": "Leake & Andersson LLP", "defense": [{"company": "johnson-johnson", "cases": 1}], "leadership": []}, "nelson-mullins-riley-and-scarborough": {"key": "nelson-mullins-riley-and-scarborough", "name": "Nelson Mullins Riley & Scarborough LLP", "defense": [{"company": "johnson-johnson", "cases": 1}], "leadership": []}, "shook-hardy-and-bacon": {"key": "shook-hardy-and-bacon", "name": "Shook Hardy & Bacon LLP", "defense": [{"company": "johnson-johnson", "cases": 1}], "leadership": []}, "venable": {"key": "venable", "name": "Venable LLP", "defense": [{"company": "johnson-johnson", "cases": 1}], "leadership": []}}, "stats": {"tracked": 16, "pending": 176109, "mapped": 3, "defense": 1, "firms": 53}};
+const L = Object.fromEntries(DATA.litigations.map(l => [l.slug, l]));
+const C = DATA.companies, F = DATA.firms;
+const ROLE = {lead:"Lead counsel", liaison:"Liaison counsel", executive:"Executive committee", steering:"Steering committee"};
+const ROLE_ORDER = ["lead","liaison","executive","steering"];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => n == null ? "—" : n.toLocaleString("en-US");
+const app = document.getElementById("app");
+let sector = "All";
+
+function firmLink(k) { return `<a class="chip" href="#/firm/${k}">${esc(F[k].name)}</a>`; }
+function companyLink(d) { return C[d.slug] ? `<a href="#/company/${d.slug}">${esc(d.name)}</a>` : esc(d.name); }
+
+function overview() {
+  const s = DATA.stats;
+  const sectors = ["All", ...new Set(DATA.litigations.map(l => l.sector))];
+  const max = Math.max(...DATA.litigations.map(l => l.pending || 0));
+  const rows = DATA.litigations.filter(l => sector === "All" || l.sector === sector).map(l => `
+    <tr class="row" onclick="location.hash='#/mdl/${l.slug}'">
+      <td><a href="#/mdl/${l.slug}"><b>${esc(l.name)}</b></a><div class="sub">MDL ${l.mdl}</div></td>
+      <td class="hide-sm">${l.defendants.map(d => esc(d.name)).join(", ")}<div class="sub">${esc(l.sector)}</div></td>
+      <td class="num">${fmt(l.pending)}<span class="barwrap hide-sm"><div class="bar" style="width:${Math.max(3, 100*(l.pending||0)/max)}%"></div></span></td>
+      <td>${l.leadership ? '<span class="badge">Leadership mapped</span>' : ''}${l.defendants.some(d => C[d.slug] && C[d.slug].defense) ? '<span class="badge gold">Defense mapped</span>' : ''}</td>
+    </tr>`).join("");
+  const defense = Object.values(C).filter(c => c.defense).map(c => {
+    const top = c.defense.firms[0];
+    return `<a class="mini" href="#/company/${c.slug}"><div class="t">Who defends ${esc(c.name)}</div>
+      <div class="sub">${c.defense.firms.length} firms across ${c.defense.cases} cases</div>
+      <div style="margin-top:8px">Top firm: <b>${esc(F[top.firm].name)}</b> (${top.cases} cases)</div></a>`;
+  }).join("");
+  const lead = DATA.litigations.filter(l => l.leadership).map(l => {
+    const leads = (l.leadership.roles.lead || []).slice(0, 3).map(k => esc(F[k].name)).join(", ");
+    return `<a class="mini" href="#/mdl/${l.slug}"><div class="t">${esc(l.name)} plaintiff leadership</div>
+      <div class="sub">${l.leadership.count} firms · MDL ${l.mdl}</div>
+      <div style="margin-top:8px">Lead counsel: ${leads}</div></a>`;
+  }).join("");
+  app.innerHTML = `
+    <h1>Who's on each side of America's biggest mass torts</h1>
+    <p class="lede">Business development intelligence for defense firms, built from public federal court records.
+      Search a litigation, company or law firm, or start with the examples below.</p>
+    <div class="stats">
+      <div class="stat"><b>${s.tracked}</b><span>mass-tort MDLs tracked</span></div>
+      <div class="stat"><b>${fmt(s.pending)}</b><span>pending cases across them</span></div>
+      <div class="stat"><b>${s.mapped + s.defense}</b><span>counsel maps built</span></div>
+      <div class="stat"><b>${s.firms}</b><span>law firms indexed</span></div>
+    </div>
+    <h3>Example maps</h3>
+    <div class="grid2" style="margin-bottom:30px">${defense}${lead}</div>
+    <div class="card">
+      <h2>Mass-tort landscape</h2>
+      <p class="sub" style="margin-top:-6px">The largest federal multidistrict litigations (MDLs), ranked by pending cases. Click any row for detail.</p>
+      <div class="filters">${sectors.map(x => `<button class="${x===sector?'on':''}" onclick="sector='${x}';overview()">${esc(x)}</button>`).join("")}</div>
+      <table><thead><tr><th>Litigation</th><th class="hide-sm">Defendants</th><th class="num">Pending cases</th><th>Data</th></tr></thead>
+      <tbody>${rows}</tbody></table>
+    </div>
+    <div class="card"><h3>How a defense firm uses this</h3>
+      <ul style="margin:0;padding-left:20px">
+        <li>Before pitching a company, see which firms hold its defense work and how concentrated it is.</li>
+        <li>See which plaintiff firms are driving a litigation a client has been named in.</li>
+        <li>Follow a firm across litigations to see where it competes and who it works alongside.</li>
+      </ul></div>`;
+}
+
+function mdlView(slug) {
+  const l = L[slug]; if (!l) return notFound();
+  let lead;
+  if (l.leadership) {
+    const roles = ROLE_ORDER.filter(r => l.leadership.roles[r]).map(r => `
+      <div class="role"><div class="role-name">${ROLE[r]} <span class="sub">${l.leadership.roles[r].length}</span></div>
+      <div class="chips">${l.leadership.roles[r].map(firmLink).join("")}</div></div>`).join("");
+    lead = `<div class="card"><h3>Plaintiff leadership</h3>
+      <p class="sub" style="margin-top:-4px">Court-appointed leadership from the MDL master docket: <i>${esc(l.leadership.case)}</i></p>${roles}</div>`;
+  } else {
+    lead = `<div class="note"><b>Plaintiff leadership not mapped yet.</b><div class="sub" style="margin-top:6px">To add it: run
+      <code>python3 leadership.py map --mdl ${esc(slug)}</code>, copy <code>.cl_cache/lead_${esc(slug)}.json</code> to
+      <code>data/results/${esc(slug)}.json</code>, then run <code>python3 build_page.py</code>.</div></div>`;
+  }
+  const defense = l.defendants.filter(d => C[d.slug] && C[d.slug].defense).map(d =>
+    `<a class="mini" href="#/company/${d.slug}"><div class="t">Who defends ${esc(d.name)}</div>
+     <div class="sub">${C[d.slug].defense.firms.length} firms across ${C[d.slug].defense.cases} cases</div></a>`).join("");
+  app.innerHTML = `
+    <div class="crumb"><a href="#/">Landscape</a> / ${esc(l.sector)}</div>
+    <h1>${esc(l.name)}</h1>
+    <p class="lede">${esc(l.summary)}</p>
+    <div class="meta">
+      <div><span>MDL number</span>${l.mdl}</div>
+      <div><span>Pending cases (Mar 2026)</span>${fmt(l.pending)}</div>
+      <div><span>Leadership firms</span>${l.leadership ? l.leadership.count : "—"}</div>
+      <div><span>Docket opened</span>${l.leadership ? esc(l.leadership.opened) : "—"}</div>
+    </div>
+    <div class="card"><h3>Defendants</h3>${l.defendants.map(companyLink).join(" · ")}
+      ${defense ? `<div class="grid2" style="margin-top:14px">${defense}</div>` : ""}</div>
+    ${lead}`;
+}
+
+function companyView(slug) {
+  const c = C[slug]; if (!c) return notFound();
+  let def;
+  if (c.defense) {
+    const top = c.defense.firms[0].cases;
+    const share = Math.round(100 * top / c.defense.cases);
+    def = `<div class="card"><h3>Defense counsel</h3>
+      <p class="sub" style="margin-top:-4px">${esc(c.defense.note)}</p>
+      <p><b>${esc(F[c.defense.firms[0].firm].name)}</b> appeared in ${share}% of the ${c.defense.cases} cases sampled,
+        and ${c.defense.firms.length - 1} other firms appeared in one or more.</p>
+      <table><thead><tr><th>Firm</th><th class="num">Cases</th><th class="hide-sm"></th></tr></thead><tbody>
+      ${c.defense.firms.map(r => `<tr class="row" onclick="location.hash='#/firm/${r.firm}'">
+        <td><a href="#/firm/${r.firm}">${esc(F[r.firm].name)}</a></td><td class="num">${r.cases}</td>
+        <td class="hide-sm" style="width:45%"><div class="bar" style="width:${Math.max(4, 100*r.cases/top)}%"></div></td></tr>`).join("")}
+      </tbody></table></div>`;
+  } else {
+    def = `<div class="note"><b>Defense counsel not mapped yet.</b><div class="sub" style="margin-top:6px">To add it: run
+      <code>python3 counsel.py "${esc(c.name)}"</code>, then <code>python3 export_defense.py "${esc(c.name)}"</code> and <code>python3 build_page.py</code>.</div></div>`;
+  }
+  const mdls = c.mdls.map(s => L[s]).map(l => `<a class="mini" href="#/mdl/${l.slug}"><div class="t">${esc(l.name)}</div>
+      <div class="sub">MDL ${l.mdl} · ${fmt(l.pending)} pending</div><div style="margin-top:6px;font-size:14px">${esc(l.summary)}</div></a>`).join("");
+  app.innerHTML = `
+    <div class="crumb"><a href="#/">Landscape</a> / Company</div>
+    <h1>${esc(c.name)}</h1>
+    <p class="lede">Defendant in ${c.mdls.length} of the mass torts tracked here.</p>
+    ${def}
+    ${mdls ? `<h3>Mass torts naming ${esc(c.name)}</h3><div class="grid2">${mdls}</div>` : ""}`;
+}
+
+function firmView(key) {
+  const f = F[key]; if (!f) return notFound();
+  const def = f.defense.map(d => `<tr><td><a href="#/company/${d.company}">${esc(C[d.company].name)}</a></td>
+      <td>Defense counsel</td><td class="num">${d.cases} case${d.cases>1?"s":""}</td></tr>`).join("");
+  const lead = f.leadership.map(x => `<tr><td><a href="#/mdl/${x.mdl}">${esc(L[x.mdl].name)}</a></td>
+      <td>${x.roles.map(r => ROLE[r]).join(", ")} (plaintiff)</td><td class="num">MDL ${L[x.mdl].mdl}</td></tr>`).join("");
+  const side = f.defense.length && f.leadership.length ? "Appears on both sides in the data mapped here."
+             : f.defense.length ? "Appears as defense counsel in the data mapped here."
+             : "Appears in court-appointed plaintiff leadership in the data mapped here.";
+  app.innerHTML = `
+    <div class="crumb"><a href="#/">Landscape</a> / Law firm</div>
+    <h1>${esc(f.name)}</h1>
+    <p class="lede">${side}</p>
+    <div class="card"><h3>Appearances</h3>
+      <table><thead><tr><th>Matter</th><th>Role</th><th class="num"></th></tr></thead><tbody>${def}${lead}</tbody></table></div>`;
+}
+
+function notFound() { app.innerHTML = `<h1>Not found</h1><p><a href="#/">Back to the landscape</a></p>`; }
+
+function route() {
+  const [, kind, id] = location.hash.replace(/^#/, "").split("/");
+  ({mdl: mdlView, company: companyView, firm: firmView}[kind] || overview)(id);
+  window.scrollTo(0, 0);
+  closeResults();
+}
+
+/* search */
+const q = document.getElementById("q"), box = document.getElementById("results");
+const INDEX = [
+  ...DATA.litigations.map(l => ({kind:"Litigation", label:l.name, sub:`MDL ${l.mdl} · ${l.defendants.map(d=>d.name).join(", ")}`,
+      text:`${l.name} ${l.summary} ${l.sector} mdl ${l.mdl} ${l.defendants.map(d=>d.name).join(" ")}`, href:`#/mdl/${l.slug}`})),
+  ...Object.values(C).map(c => ({kind:"Company", label:c.name, sub:c.defense ? "Defense counsel mapped" : `${c.mdls.length} mass tort${c.mdls.length>1?"s":""}`,
+      text:c.name, href:`#/company/${c.slug}`})),
+  ...Object.values(F).map(f => ({kind:"Law firm", label:f.name, sub:f.defense.length ? "Defense counsel" : "Plaintiff leadership",
+      text:f.name, href:`#/firm/${f.key}`})),
+];
+let active = -1;
+function closeResults() { box.style.display = "none"; active = -1; }
+q.addEventListener("input", () => {
+  const terms = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  if (!terms.length) return closeResults();
+  const hits = INDEX.filter(i => terms.every(t => i.text.toLowerCase().includes(t))).slice(0, 12);
+  box.innerHTML = hits.length ? hits.map(h => `<a href="${h.href}"><span class="kind">${h.kind}</span>${esc(h.label)}<div class="sub">${esc(h.sub)}</div></a>`).join("")
+                              : `<div class="empty">Nothing mapped matches “${esc(q.value)}”.</div>`;
+  box.style.display = "block"; active = -1;
+});
+q.addEventListener("keydown", e => {
+  const links = [...box.querySelectorAll("a")];
+  if (!links.length) return;
+  if (e.key === "ArrowDown") { active = Math.min(active + 1, links.length - 1); e.preventDefault(); }
+  else if (e.key === "ArrowUp") { active = Math.max(active - 1, 0); e.preventDefault(); }
+  else if (e.key === "Enter") { location.hash = (links[active] || links[0]).getAttribute("href"); q.value = ""; q.blur(); return; }
+  else if (e.key === "Escape") { closeResults(); return; }
+  links.forEach((a, i) => a.classList.toggle("active", i === active));
+});
+box.addEventListener("click", () => { q.value = ""; });
+document.addEventListener("click", e => { if (!e.target.closest(".search")) closeResults(); });
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>

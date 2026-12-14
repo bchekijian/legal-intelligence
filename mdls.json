@@ -1,20 +1,103 @@
 {
-  "_README": "MDL master dockets. The JPML docket for each MDL carries the court-appointed leadership structure — Lead Counsel, Liaison Counsel, Steering Committee, Executive Committee — with each member's firm. Public, competitively awarded, judge-approved, and cheap to retrieve. 'pending' is actions pending per JPML statistics, March 2026, used to test whether leadership composition predicts eventual size. 'must_match' is a keyword the returned case name MUST contain — a wrong docket is rejected rather than silently used, which is exactly what went wrong last attempt.",
-
-  "talc":         {"mdl": 2738, "pending": 67115, "must_match": "talc",         "name": "J&J Talcum Powder"},
-  "hernia_mesh":  {"mdl": 2846, "pending": 23695, "must_match": "hernia",       "name": "Davol/Bard Hernia Mesh"},
-  "afff_pfas":    {"mdl": 2873, "pending": 15220, "must_match": "film-forming", "name": "Aqueous Film-Forming Foams"},
-  "hair_relaxer": {"mdl": 3060, "pending": 11440, "must_match": "relaxer",      "name": "Hair Relaxer"},
-  "ppi":          {"mdl": 2789, "pending": 11322, "must_match": "proton",       "name": "Proton-Pump Inhibitor II"},
-  "bair_hugger":  {"mdl": 2666, "pending": 8535,  "must_match": "bair",         "name": "Bair Hugger"},
-  "ivc_cook":     {"mdl": 2570, "pending": 6750,  "must_match": "ivc",          "name": "Cook Medical IVC Filters"},
-  "paraquat":     {"mdl": 3004, "pending": 6509,  "must_match": "paraquat",     "name": "Paraquat"},
-  "paragard":     {"mdl": 2974, "pending": 3926,  "must_match": "paragard",     "name": "Paragard IUD"},
-  "roundup":      {"mdl": 2741, "pending": 3887,  "must_match": "roundup",      "name": "Roundup"},
-  "depo_provera": {"mdl": 3140, "pending": 3769,  "must_match": "depo",         "name": "Depo-Provera"},
-  "glp1":         {"mdl": 3094, "pending": 3363,  "must_match": "peptide",      "name": "GLP-1 Receptor Agonists"},
-  "uber":         {"mdl": 3084, "pending": 3078,  "must_match": "uber",         "name": "Uber Passenger Sexual Assault"},
-  "powerport":    {"mdl": 3081, "pending": 3000,  "must_match": "port catheter","name": "Bard PowerPort"},
-  "exactech":     {"mdl": 3044, "pending": 2500,  "must_match": "exactech",     "name": "Exactech Implants"},
-  "cpap":         {"mdl": 3014, "pending": 2000,  "must_match": "cpap",         "name": "Philips CPAP"}
+ "_README": "MDL master dockets. The JPML docket for each MDL carries the court-appointed leadership structure — Lead Counsel, Liaison Counsel, Steering Committee, Executive Committee — with each member's firm. Public, competitively awarded, judge-approved, and cheap to retrieve. 'pending' and 'total' are actions now pending and total actions ever filed, from the JPML report dated 'as_of'. 'must_match' is a keyword the returned case name MUST contain — a wrong docket is rejected rather than silently used, which is exactly what went wrong last attempt.",
+ "talc": {
+  "mdl": 2738,
+  "name": "J&J Talcum Powder",
+  "must_match": "talc",
+  "pending": 69383,
+  "total": 72067,
+  "judge": "Michael A. Shipp",
+  "court": "D.N.J.",
+  "as_of": "2026-12-01"
+ },
+ "afff_pfas": {
+  "mdl": 2873,
+  "name": "Aqueous Film-Forming Foams (PFAS)",
+  "must_match": "film-forming",
+  "pending": 15273,
+  "total": 19849,
+  "judge": "Richard M. Gergel",
+  "court": "D.S.C.",
+  "as_of": "2026-12-01"
+ },
+ "paraquat": {
+  "mdl": 3004,
+  "name": "Paraquat",
+  "must_match": "paraquat",
+  "pending": 6640,
+  "total": 8534,
+  "judge": "Nancy J. Rosenstengel",
+  "court": "S.D. Ill.",
+  "as_of": "2026-12-01"
+ },
+ "hair_relaxer": {
+  "mdl": 3060,
+  "name": "Hair Relaxer",
+  "must_match": "relaxer",
+  "pending": 12975,
+  "total": 17253,
+  "judge": "Mary M. Rowland",
+  "court": "N.D. Ill.",
+  "as_of": "2026-12-01"
+ },
+ "depo_provera": {
+  "mdl": 3140,
+  "name": "Depo-Provera",
+  "must_match": "depo",
+  "pending": 6502,
+  "total": 6618,
+  "judge": "M. Casey Rodgers",
+  "court": "N.D. Fla.",
+  "as_of": "2026-12-01"
+ },
+ "glp1": {
+  "mdl": 3094,
+  "name": "GLP-1 Receptor Agonists",
+  "must_match": "peptide",
+  "pending": 4182,
+  "total": 4296,
+  "judge": "Karen S. Marston",
+  "court": "E.D. Pa.",
+  "as_of": "2026-12-01"
+ },
+ "hernia_mesh": {
+  "mdl": 2846,
+  "name": "Davol/Bard Hernia Mesh",
+  "must_match": "hernia",
+  "pending": 23335,
+  "total": 25261,
+  "judge": "Edmund A. Sargus, Jr.",
+  "court": "S.D. Ohio",
+  "as_of": "2026-12-01"
+ },
+ "powerport": {
+  "mdl": 3081,
+  "name": "Bard Implanted Port Catheter",
+  "must_match": "port catheter",
+  "pending": 4603,
+  "total": 4902,
+  "judge": "David G. Campbell",
+  "court": "D. Ariz.",
+  "as_of": "2026-12-01"
+ },
+ "social_media": {
+  "mdl": 3047,
+  "name": "Social Media Adolescent Addiction",
+  "must_match": "social media",
+  "pending": 4738,
+  "total": 4925,
+  "judge": "Yvonne Gonzalez Rogers",
+  "court": "N.D. Cal.",
+  "as_of": "2026-12-01"
+ },
+ "openai_copyright": {
+  "mdl": 3143,
+  "name": "OpenAI Copyright Infringement",
+  "must_match": "openai",
+  "pending": 26,
+  "total": 27,
+  "judge": "Sidney H. Stein",
+  "court": "S.D.N.Y.",
+  "as_of": "2026-12-01"
+ }
 }

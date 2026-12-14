@@ -8,7 +8,8 @@ Which firms defend a company, and which plaintiff firms are running each mass to
 
 ## The explorer
 
-- **Mass-tort landscape:** the 16 largest federal MDLs, ranked by pending cases, with defendants, sector and a one-line summary of each
+- **Litigation landscape:** ten federal MDLs chosen across toxic torts (talc, PFAS, paraquat), products liability (hair relaxer, Depo-Provera, GLP-1, hernia mesh, Bard ports) and tech & AI (social media addiction, OpenAI copyright), with court, judge and December 2026 case counts
+- **Insights:** where the cases are by sector, how much of each litigation is still unresolved, which companies' defense panels are locked in or open, which defense firms span multiple clients, which plaintiff firms lead across litigations, and a watchlist of state-court litigation (silica, ChatGPT injury) the federal tools can't map
 - **Company view:** which firms defend a company, and how concentrated the work is
 - **Litigation view:** court-appointed plaintiff leadership (lead counsel, liaison, executive and steering committees)
 - **Firm view:** everywhere a firm appears, on either side
@@ -48,7 +49,19 @@ export CL_TOKEN=your_token_here   # keep it on your machine; never commit it
 
 The explorer itself needs no token. It's a static page built from saved results.
 
-## Adding to the explorer (optional)
+## Filling the whole explorer
+
+One command maps plaintiff leadership for every MDL in `mdls.json` and defense counsel for all 18 companies in `companies.json`, then rebuilds the page:
+
+```bash
+caffeinate -i python3 update_all.py
+```
+
+`caffeinate` keeps a Mac awake while it runs. CourtListener limits requests per hour, so the script waits out the limit and continues on its own. A full run takes about a day. Stopping and re-running is safe, since everything already fetched is cached. Use `--max-dockets 10` for a faster, smaller sample, or `--only "3M"` for one company.
+
+Before publishing, check the warnings it prints (`CHECK …`) and skim each new leadership map for defense firms listed by mistake. MDLs known to have that problem are listed under `skip_leadership` in `companies.json`.
+
+## Adding one company or MDL
 
 **A company's defense counsel**
 ```bash
@@ -80,8 +93,10 @@ python3 leadership.py firms                   # plaintiff firms ranked across ev
 - `export_defense.py`: saves a company's defense counsel for the explorer (reads the local cache only)
 - `leadership.py`: plaintiff leadership across MDLs
 - `panel.py`: a firm's appearances and co-counsel relationships
+- `update_all.py`: maps every MDL and company, then rebuilds the page
+- `companies.json`: companies to map, their subsidiaries, and MDLs held back for review
 - `build_page.py`: rebuilds the explorer (`docs/index.html`)
-- `mdls.json`: the MDLs tracked (JPML number, pending cases)
+- `mdls.json`: the MDLs tracked (JPML number, court, judge, pending and total cases)
 - `litigation_info.json`: defendants, sector and summary for each MDL
 - `firm_aliases.json`: hand-curated name variants so one firm isn't counted as several
 - `data/results/`: saved maps
@@ -91,6 +106,6 @@ python3 leadership.py firms                   # plaintiff firms ranked across ev
 - **Coverage is incomplete.** CourtListener's RECAP archive is crowdsourced from PACER and skews toward prominent cases. Treat results as a floor, not a census.
 - **Firm names are messy.** They come from free-text attorney contact blocks. Check results before relying on them, and add variants to `firm_aliases.json` as you find them.
 - **Check which side each firm is on.** In some MDLs (Bair Hugger, Cook IVC Filters), `leadership.py` tags defense counsel as plaintiff leadership. Review each map before publishing it.
-- **Pending-case counts** come from JPML statistics as of March 2026.
+- **Pending-case counts** come from the JPML report dated December 1, 2026. Update `pending` and `total` in `mdls.json` from each month's report to keep the lifecycle view current.
 
 Built with [Claude](https://claude.ai). Data from [CourtListener](https://www.courtlistener.com/), a project of Free Law Project.

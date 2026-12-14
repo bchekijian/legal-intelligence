@@ -1,54 +1,24 @@
 {
-  "_README": "Background shown on the explorer page for each MDL in mdls.json. Keys match mdls.json. Edit freely; build_page.py reads this file.",
+  "_README": "Background shown on the explorer for each MDL in mdls.json (keys match). 'defendants' must match company names in companies.json so the page links them. '_watchlist' holds litigation outside federal MDLs, which the federal-court tools can't map; it's shown on the page as context only.",
   "talc": {
-    "sector": "Consumer product",
+    "sector": "Toxic tort",
     "defendants": ["Johnson & Johnson"],
     "summary": "Claims that talc-based body powders caused ovarian cancer and mesothelioma."
   },
-  "hernia_mesh": {
-    "sector": "Medical device",
-    "defendants": ["C.R. Bard (BD)", "Davol"],
-    "summary": "Claims that polypropylene hernia mesh products were defectively designed and caused injury."
-  },
   "afff_pfas": {
-    "sector": "Chemical / environmental",
-    "defendants": ["3M", "DuPont", "Chemours", "Tyco Fire Products"],
+    "sector": "Toxic tort",
+    "defendants": ["3M", "DuPont", "Chemours"],
     "summary": "PFAS contamination and personal-injury claims tied to firefighting foam."
   },
-  "hair_relaxer": {
-    "sector": "Consumer product",
-    "defendants": ["L'Oréal", "Revlon"],
-    "summary": "Claims that chemical hair straighteners caused uterine and other cancers."
-  },
-  "ppi": {
-    "sector": "Pharmaceutical",
-    "defendants": ["AstraZeneca", "Procter & Gamble", "Pfizer", "Takeda"],
-    "summary": "Claims that heartburn drugs such as Nexium and Prilosec caused kidney injury."
-  },
-  "bair_hugger": {
-    "sector": "Medical device",
-    "defendants": ["3M"],
-    "summary": "Claims that forced-air surgical warming blankets caused infections after joint replacements."
-  },
-  "ivc_cook": {
-    "sector": "Medical device",
-    "defendants": ["Cook Medical"],
-    "summary": "Claims that retrievable IVC blood-clot filters fractured, migrated or perforated."
-  },
   "paraquat": {
-    "sector": "Chemical / environmental",
+    "sector": "Toxic tort",
     "defendants": ["Syngenta", "Chevron"],
     "summary": "Claims that exposure to the herbicide paraquat caused Parkinson's disease."
   },
-  "paragard": {
-    "sector": "Medical device",
-    "defendants": ["Teva", "CooperSurgical"],
-    "summary": "Claims that the copper IUD's arms broke during removal."
-  },
-  "roundup": {
-    "sector": "Chemical / environmental",
-    "defendants": ["Monsanto (Bayer)"],
-    "summary": "Claims that the glyphosate weedkiller caused non-Hodgkin lymphoma."
+  "hair_relaxer": {
+    "sector": "Consumer products",
+    "defendants": ["L'Oréal", "Revlon"],
+    "summary": "Claims that chemical hair straighteners caused uterine and other cancers."
   },
   "depo_provera": {
     "sector": "Pharmaceutical",
@@ -60,24 +30,47 @@
     "defendants": ["Novo Nordisk", "Eli Lilly"],
     "summary": "Claims that diabetes and weight-loss drugs such as Ozempic and Mounjaro caused gastrointestinal injuries."
   },
-  "uber": {
-    "sector": "Other",
-    "defendants": ["Uber"],
-    "summary": "Claims that Uber failed to protect passengers from sexual assault by drivers."
+  "hernia_mesh": {
+    "sector": "Medical device",
+    "defendants": ["C.R. Bard (BD)"],
+    "summary": "Claims that polypropylene hernia mesh made by Bard's Davol unit was defectively designed."
   },
   "powerport": {
     "sector": "Medical device",
     "defendants": ["C.R. Bard (BD)"],
-    "summary": "Claims that implanted port catheters fractured or caused infections and clots."
+    "summary": "Claims that Bard's implanted port catheters fractured or caused infections and clots."
   },
-  "exactech": {
-    "sector": "Medical device",
-    "defendants": ["Exactech"],
-    "summary": "Claims that defective packaging caused hip, knee and ankle implants to fail early."
+  "social_media": {
+    "sector": "Tech & AI",
+    "defendants": ["Meta", "Snap", "TikTok", "Google (YouTube)"],
+    "summary": "Claims that social platforms were designed to be addictive and harmed young users' mental health. Plaintiffs include individuals, school districts and states."
   },
-  "cpap": {
-    "sector": "Medical device",
-    "defendants": ["Philips"],
-    "summary": "Claims tied to recalled sleep-apnea machines whose sound-dampening foam degraded."
-  }
+  "openai_copyright": {
+    "sector": "Tech & AI",
+    "defendants": ["OpenAI", "Microsoft"],
+    "summary": "Authors and news publishers, including The New York Times, claim OpenAI and Microsoft copied their work to train AI models without permission."
+  },
+  "_watchlist": [
+    {
+      "name": "Engineered-stone silicosis",
+      "sector": "Toxic tort",
+      "where": "California state court coordinated proceeding, Los Angeles; spreading to CO, OR, WA, NV",
+      "defendants": "Caesarstone, Cambria, Cosentino, Dal-Tile, distributors",
+      "note": "About 550 California cases; plaintiffs won six of seven trials handled by Brayton Purcell, including $67.7M in October 2026."
+    },
+    {
+      "name": "ChatGPT injury and wrongful death",
+      "sector": "Tech & AI",
+      "where": "California state court, JCCP 5431, San Francisco",
+      "defendants": "OpenAI, Sam Altman",
+      "note": "33 suits reported by December 2026, plus suits by about ten state attorneys general over minors' use."
+    },
+    {
+      "name": "Character.AI injury claims",
+      "sector": "Tech & AI",
+      "where": "Federal and state courts; Character Technologies filed Chapter 11 in October 2026",
+      "defendants": "Character Technologies, its founders, Google",
+      "note": "Five family cases settled in January 2026."
+    }
+  ]
 }

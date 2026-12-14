@@ -83,6 +83,59 @@ def load_json(path, default=None):
         return json.load(f)
 
 
+def insights(litigations, companies, firms):
+    """Patterns across everything mapped. Each list is empty until its data exists."""
+    out = {}
+
+    # 1. Lifecycle: share of all cases ever filed that are already resolved
+    life = []
+    for l in litigations:
+        if l["pending"] and l["total"]:
+            resolved = 1 - l["pending"] / l["total"]
+            stage = ("Mostly open" if resolved < 0.10 else
+                     "Partly resolved" if resolved < 0.40 else "Winding down")
+            life.append({"slug": l["slug"], "resolved": round(resolved * 100, 1),
+                         "new": l["total"] - l["pending"], "stage": stage})
+    life.sort(key=lambda x: x["resolved"])
+    out["lifecycle"] = life
+
+    # 2. Cases by sector
+    sectors = {}
+    for l in litigations:
+        sectors[l["sector"]] = sectors.get(l["sector"], 0) + (l["pending"] or 0)
+    out["sectors"] = sorted(([k, v] for k, v in sectors.items()), key=lambda kv: -kv[1])
+
+    # 3. Plaintiff firms with leadership in more than one MDL
+    power = [f for f in firms.values() if len({x["mdl"] for x in f["leadership"]}) > 1]
+    power.sort(key=lambda f: (-len(f["leadership"]), f["name"]))
+    out["power_players"] = [{"firm": f["key"], "mdls": [x["mdl"] for x in f["leadership"]],
+                             "lead": sum(1 for x in f["leadership"] if "lead" in x["roles"])} for f in power]
+
+    # 4. How concentrated each company's defense work is
+    conc = []
+    for c in companies.values():
+        d = c.get("defense")
+        if not d or not d["firms"]:
+            continue
+        top = d["firms"][0]
+        share = round(100 * top["cases"] / d["cases"])
+        label = "Locked in" if share >= 50 else "Concentrated" if share >= 25 else "Open field"
+        conc.append({"company": c["slug"], "top": top["firm"], "share": share,
+                     "firms": len(d["firms"]), "cases": d["cases"], "label": label})
+    conc.sort(key=lambda x: x["share"])
+    out["concentration"] = conc
+
+    # 5. Defense firms working for more than one mapped company
+    multi = [f for f in firms.values() if len(f["defense"]) > 1]
+    multi.sort(key=lambda f: (-len(f["defense"]), f["name"]))
+    out["defense_networks"] = [{"firm": f["key"], "companies": [x["company"] for x in f["defense"]],
+                                "cases": sum(x["cases"] for x in f["defense"])} for f in multi]
+
+    # 6. Firms that show up on both sides
+    out["both_sides"] = [f["key"] for f in firms.values() if f["defense"] and f["leadership"]]
+    return out
+
+
 def build_data():
     mdls = {k: v for k, v in load_json("mdls.json", {}).items() if not k.startswith("_")}
     info = {k: v for k, v in load_json("litigation_info.json", {}).items() if not k.startswith("_")}
@@ -100,16 +153,34 @@ def build_data():
             firms[k] = {"key": k, "name": clean_name(name), "defense": [], "leadership": []}
         return firms[k]
 
+    manual_lead = {k: v for k, v in load_json("data/manual_leadership.json", {}).items()
+                   if not k.startswith("_")}
     litigations = []
     for slug, m in mdls.items():
         inf = info.get(slug, {})
         entry = {
             "slug": slug, "name": m["name"], "mdl": m["mdl"], "pending": m.get("pending"),
+            "total": m.get("total"), "judge": m.get("judge", ""), "court": m.get("court", ""),
             "sector": inf.get("sector", "Other"), "summary": inf.get("summary", ""),
             "defendants": [{"name": d, "slug": slugify(d)} for d in inf.get("defendants", [])],
             "leadership": None,
         }
         lead = load_json(f"data/results/{slug}.json")
+        manual = manual_lead.get(slug)
+        if not lead and manual:
+            roles, seen = {}, set()
+            for role, names in manual["roles"].items():
+                for name in names:
+                    fr = firm(name)
+                    roles.setdefault(role, []).append(fr["key"])
+                    prev = next((x for x in fr["leadership"] if x["mdl"] == slug), None)
+                    if prev:
+                        prev["roles"].append(role)
+                    else:
+                        fr["leadership"].append({"mdl": slug, "roles": [role]})
+                    seen.add(fr["key"])
+            entry["leadership"] = {"case": manual["source"], "url": manual["url"], "opened": "",
+                                   "roles": roles, "count": len(seen), "from": "court order"}
         if lead:
             roles = {}
             seen = set()
@@ -149,10 +220,15 @@ def build_data():
             firms[k]["defense"].append({"company": slug, "cases": n})
         c["defense"] = {"cases": d["dockets"], "note": d.get("note", ""), "firms": rows}
 
+    as_of = max((m.get("as_of", "") for m in mdls.values()), default="")
+    watch = load_json("litigation_info.json", {}).get("_watchlist", [])
     return {
         "litigations": litigations,
         "companies": companies,
         "firms": firms,
+        "watchlist": watch,
+        "as_of": as_of,
+        "insights": insights(litigations, companies, firms),
         "stats": {
             "tracked": len(litigations),
             "pending": sum(e["pending"] or 0 for e in litigations),
@@ -181,7 +257,15 @@ TEMPLATE = r"""<!DOCTYPE html>
   .bar-in { max-width:1040px; margin:0 auto; padding:18px 24px; display:flex; align-items:center; gap:24px; }
   .brand { font-family:Georgia,"Times New Roman",serif; font-size:21px; color:#fff; white-space:nowrap; }
   .brand:hover { text-decoration:none; }
-  .search { position:relative; flex:1; max-width:520px; margin-left:auto; }
+  .nav a { color:#c9d3dd; margin-right:16px; font-size:14px; }
+  .nav a:hover { color:#fff; }
+  .search { position:relative; flex:1; max-width:460px; margin-left:auto; }
+  .ins { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:30px; }
+  .ins .mini b { display:block; font-size:15px; margin-bottom:4px; }
+  .empty-note { color:var(--muted); font-size:14px; font-style:italic; }
+  .tag { font-size:11px; padding:2px 8px; border-radius:4px; font-weight:600; white-space:nowrap; }
+  .tag.lock { background:#f8e3e3; color:#9b2c2c; } .tag.conc { background:#f6eedf; color:#a9792b; } .tag.open { background:#e3f1e6; color:#2f6b3a; }
+  .tag.fill { background:#e8eef5; color:#1f4e79; } .tag.mat { background:#f6eedf; color:#a9792b; } .tag.wind { background:#eceff2; color:#5d6876; }
   .search input { width:100%; padding:10px 14px; border-radius:6px; border:1px solid #33404d;
                   background:#1f2c39; color:#fff; font-size:15px; }
   .search input::placeholder { color:#93a0ad; }
@@ -241,6 +325,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <body>
 <header><div class="bar-in">
   <a class="brand" href="#/">Litigation Intelligence</a>
+  <nav class="nav"><a href="#/">Landscape</a><a href="#/insights">Insights</a></nav>
   <div class="search">
     <input id="q" type="search" placeholder="Search a litigation, company or law firm…" autocomplete="off">
     <div class="results" id="results"></div>
@@ -249,15 +334,15 @@ TEMPLATE = r"""<!DOCTYPE html>
 <main id="app"></main>
 <footer>
   Data: <a href="https://www.courtlistener.com/">CourtListener</a> (Free Law Project) federal court records and JPML master dockets.
-  Pending-action counts from JPML statistics, March 2026. The public archive is incomplete, so counts are a floor, not a census.
+  Pending-case counts from the JPML report dated <span id="asof"></span>. The public archive is incomplete, so counsel counts are a floor, not a census.
   Built with Claude by Berj Chekijian.
 </footer>
 <script>
 const DATA = __DATA__;
 const L = Object.fromEntries(DATA.litigations.map(l => [l.slug, l]));
 const C = DATA.companies, F = DATA.firms;
-const ROLE = {lead:"Lead counsel", liaison:"Liaison counsel", executive:"Executive committee", steering:"Steering committee"};
-const ROLE_ORDER = ["lead","liaison","executive","steering"];
+const ROLE = {lead:"Lead counsel", liaison:"Liaison counsel", executive:"Executive committee", steering:"Steering or advisory committee", settlement:"Counsel to co-leads and settlement counsel"};
+const ROLE_ORDER = ["lead","settlement","liaison","executive","steering"];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => n == null ? "—" : n.toLocaleString("en-US");
 const app = document.getElementById("app");
@@ -290,20 +375,21 @@ function overview() {
       <div style="margin-top:8px">Lead counsel: ${leads}</div></a>`;
   }).join("");
   app.innerHTML = `
-    <h1>Who's on each side of America's biggest mass torts</h1>
+    <h1>Who's on each side of major mass torts and AI litigation</h1>
     <p class="lede">Business development intelligence for defense firms, built from public federal court records.
       Search a litigation, company or law firm, or start with the examples below.</p>
     <div class="stats">
-      <div class="stat"><b>${s.tracked}</b><span>mass-tort MDLs tracked</span></div>
+      <div class="stat"><b>${s.tracked}</b><span>federal MDLs tracked</span></div>
       <div class="stat"><b>${fmt(s.pending)}</b><span>pending cases across them</span></div>
       <div class="stat"><b>${s.mapped + s.defense}</b><span>counsel maps built</span></div>
       <div class="stat"><b>${s.firms}</b><span>law firms indexed</span></div>
     </div>
+    ${headlines().length ? `<h3>Key insights</h3><div class="ins">${headlines().map(([t,b,h]) => `<a class="mini" href="${h}"><b>${t}</b><span style="font-size:14px">${b}</span></a>`).join("")}</div>` : ""}
     <h3>Example maps</h3>
     <div class="grid2" style="margin-bottom:30px">${defense}${lead}</div>
     <div class="card">
-      <h2>Mass-tort landscape</h2>
-      <p class="sub" style="margin-top:-6px">The largest federal multidistrict litigations (MDLs), ranked by pending cases. Click any row for detail.</p>
+      <h2>Litigation landscape</h2>
+      <p class="sub" style="margin-top:-6px">Ten federal multidistrict litigations (MDLs) across toxic torts, products liability and tech &amp; AI, ranked by pending cases. Click any row for detail.</p>
       <div class="filters">${sectors.map(x => `<button class="${x===sector?'on':''}" onclick="sector='${x}';overview()">${esc(x)}</button>`).join("")}</div>
       <table><thead><tr><th>Litigation</th><th class="hide-sm">Defendants</th><th class="num">Pending cases</th><th>Data</th></tr></thead>
       <tbody>${rows}</tbody></table>
@@ -324,7 +410,9 @@ function mdlView(slug) {
       <div class="role"><div class="role-name">${ROLE[r]} <span class="sub">${l.leadership.roles[r].length}</span></div>
       <div class="chips">${l.leadership.roles[r].map(firmLink).join("")}</div></div>`).join("");
     lead = `<div class="card"><h3>Plaintiff leadership</h3>
-      <p class="sub" style="margin-top:-4px">Court-appointed leadership from the MDL master docket: <i>${esc(l.leadership.case)}</i></p>${roles}</div>`;
+      <p class="sub" style="margin-top:-4px">${l.leadership.from === "court order"
+        ? `Court-appointed leadership from the court's order: <a href="${esc(l.leadership.url)}">${esc(l.leadership.case)}</a>`
+        : `Court-appointed leadership from the MDL master docket: <i>${esc(l.leadership.case)}</i>`}</p>${roles}</div>`;
   } else {
     lead = `<div class="note"><b>Plaintiff leadership not mapped yet.</b><div class="sub" style="margin-top:6px">To add it: run
       <code>python3 leadership.py map --mdl ${esc(slug)}</code>, copy <code>.cl_cache/lead_${esc(slug)}.json</code> to
@@ -339,9 +427,9 @@ function mdlView(slug) {
     <p class="lede">${esc(l.summary)}</p>
     <div class="meta">
       <div><span>MDL number</span>${l.mdl}</div>
-      <div><span>Pending cases (Mar 2026)</span>${fmt(l.pending)}</div>
+      <div><span>Pending cases</span>${fmt(l.pending)}</div>
       <div><span>Leadership firms</span>${l.leadership ? l.leadership.count : "—"}</div>
-      <div><span>Docket opened</span>${l.leadership ? esc(l.leadership.opened) : "—"}</div>
+      <div><span>Court</span>${esc(l.court) || "—"}<div class="sub" style="font-weight:normal">${esc(l.judge)}</div></div>
     </div>
     <div class="card"><h3>Defendants</h3>${l.defendants.map(companyLink).join(" · ")}
       ${defense ? `<div class="grid2" style="margin-top:14px">${defense}</div>` : ""}</div>
@@ -394,11 +482,71 @@ function firmView(key) {
       <table><thead><tr><th>Matter</th><th>Role</th><th class="num"></th></tr></thead><tbody>${def}${lead}</tbody></table></div>`;
 }
 
+const TAGS = {"Locked in":"lock","Concentrated":"conc","Open field":"open","Mostly open":"fill","Partly resolved":"mat","Winding down":"wind"};
+const tag = t => `<span class="tag ${TAGS[t]||''}">${esc(t)}</span>`;
+const waiting = what => `<p class="empty-note">Fills in once ${what} ${what.endsWith("s") ? "are" : "is"} mapped. Run <code>python3 update_all.py</code>.</p>`;
+
+function headlines() {
+  const I = DATA.insights, out = [];
+  const young = I.lifecycle.filter(x => x.stage === "Mostly open");
+  if (young.length) out.push(["Where the work is still ahead",
+    `${young.length} of ${I.lifecycle.length} litigations have resolved under 10% of filed cases, led by ${esc(L[young[0].slug].name)} at ${young[0].resolved}%.`, "#/insights"]);
+  if (I.concentration.length) { const o = I.concentration[0];
+    out.push([I.concentration.length > 1 ? "Most open defense panel" : "Defense concentration",
+      `${esc(C[o.company].name)}'s top firm holds ${o.share}% of sampled cases across ${o.firms} firms (${o.label.toLowerCase()}).`, `#/company/${o.company}`]); }
+  if (I.power_players.length) { const p = I.power_players[0];
+    out.push(["Plaintiff firm in the most leadership roles", `${esc(F[p.firm].name)} sits in court-appointed leadership in ${p.mdls.length} MDLs.`, `#/firm/${p.firm}`]); }
+  if (I.defense_networks.length) { const d = I.defense_networks[0];
+    out.push(["Broadest defense footprint", `${esc(F[d.firm].name)} defends ${d.companies.length} of the companies mapped.`, `#/firm/${d.firm}`]); }
+  if (I.sectors.length) { const tot = I.sectors.reduce((a,b)=>a+b[1],0);
+    out.push(["Biggest sector by pending cases", `${esc(I.sectors[0][0])}: ${Math.round(100*I.sectors[0][1]/tot)}% of cases tracked.`, "#/insights"]); }
+  return out.slice(0, 3);
+}
+
+function insightsView() {
+  const I = DATA.insights;
+  const tot = I.sectors.reduce((a,b)=>a+b[1],0) || 1;
+  const sectors = I.sectors.map(([k,v]) => `<tr><td>${esc(k)}</td><td class="num">${fmt(v)}</td>
+    <td style="width:45%"><div class="bar" style="width:${Math.max(2,100*v/I.sectors[0][1])}%"></div></td><td class="num">${Math.round(100*v/tot)}%</td></tr>`).join("");
+  const life = I.lifecycle.map(x => `<tr class="row" onclick="location.hash='#/mdl/${x.slug}'"><td><a href="#/mdl/${x.slug}">${esc(L[x.slug].name)}</a></td>
+    <td class="num">${x.resolved}%</td><td>${tag(x.stage)}</td><td class="num">${fmt(L[x.slug].pending)}</td></tr>`).join("");
+  const conc = I.concentration.map(x => `<tr class="row" onclick="location.hash='#/company/${x.company}'"><td><a href="#/company/${x.company}">${esc(C[x.company].name)}</a></td>
+    <td>${esc(F[x.top].name)}</td><td class="num">${x.share}%</td><td class="num">${x.firms}</td><td>${tag(x.label)}</td></tr>`).join("");
+  const power = I.power_players.map(x => `<tr><td><a href="#/firm/${x.firm}">${esc(F[x.firm].name)}</a></td>
+    <td>${x.mdls.map(m => `<a href="#/mdl/${m}">${esc(L[m].name)}</a>`).join(", ")}</td><td class="num">${x.lead}</td></tr>`).join("");
+  const nets = I.defense_networks.map(x => `<tr><td><a href="#/firm/${x.firm}">${esc(F[x.firm].name)}</a></td>
+    <td>${x.companies.map(c => `<a href="#/company/${c}">${esc(C[c].name)}</a>`).join(", ")}</td><td class="num">${x.cases}</td></tr>`).join("");
+  const both = I.both_sides.map(k => firmLink(k)).join("");
+  const watch = DATA.watchlist.map(w => `<tr><td><b>${esc(w.name)}</b><div class="sub">${esc(w.sector)}</div></td><td>${esc(w.where)}</td><td>${esc(w.defendants)}</td><td class="sub">${esc(w.note)}</td></tr>`).join("");
+  app.innerHTML = `
+    <h1>Insights</h1>
+    <p class="lede">Patterns across every litigation and company mapped here, recalculated each time the page is rebuilt.</p>
+    <div class="card"><h2>Where the cases are</h2>
+      <p class="sub" style="margin-top:-6px">Pending cases by sector, across the ${DATA.litigations.length} MDLs tracked.</p>
+      <table><tbody>${sectors}</tbody></table></div>
+    <div class="card"><h2>Lifecycle: how much is still unresolved</h2>
+      <p class="sub" style="margin-top:-6px">Share of all cases ever filed that have already been resolved, dismissed or sent back. Low means most of the trial, settlement and local-counsel work is still ahead.</p>
+      <table><thead><tr><th>Litigation</th><th class="num">Resolved</th><th>Stage</th><th class="num">Pending</th></tr></thead><tbody>${life}</tbody></table></div>
+    <div class="card"><h2>Defense concentration: who's locked in, who's open</h2>
+      <p class="sub" style="margin-top:-6px">How much of each company's sampled defense work goes to its top firm. An open field means the company spreads work across many firms, so a new firm has a realistic way in.</p>
+      ${conc ? `<table><thead><tr><th>Company</th><th>Top firm</th><th class="num">Top share</th><th class="num">Firms</th><th></th></tr></thead><tbody>${conc}</tbody></table>` : waiting("defense counsel")}</div>
+    <div class="card"><h2>Defense firms with the broadest client footprint</h2>
+      <p class="sub" style="margin-top:-6px">Firms defending more than one company mapped here: the incumbents to know in each sector.</p>
+      ${nets ? `<table><thead><tr><th>Firm</th><th>Companies defended</th><th class="num">Cases</th></tr></thead><tbody>${nets}</tbody></table>` : waiting("two or more companies")}</div>
+    <div class="card"><h2>Plaintiff firms that lead across litigations</h2>
+      <p class="sub" style="margin-top:-6px">Firms with court-appointed leadership in more than one MDL. These firms set strategy across torts, so their moves are an early signal of where litigation heads next.</p>
+      ${power ? `<table><thead><tr><th>Firm</th><th>MDLs</th><th class="num">Lead roles</th></tr></thead><tbody>${power}</tbody></table>` : waiting("leadership maps")}</div>
+    ${both ? `<div class="card"><h2>Firms on both sides</h2><p class="sub" style="margin-top:-6px">Firms appearing as defense counsel and in plaintiff leadership. Check these by hand: it can be a real dual practice or a data error.</p><div class="chips">${both}</div></div>` : ""}
+    <div class="card"><h2>Watchlist: outside federal court</h2>
+      <p class="sub" style="margin-top:-6px">Major litigation running in state court, which the federal-court tools can't map yet.</p>
+      <table><thead><tr><th>Litigation</th><th>Where</th><th>Defendants</th><th>Status</th></tr></thead><tbody>${watch}</tbody></table></div>`;
+}
+
 function notFound() { app.innerHTML = `<h1>Not found</h1><p><a href="#/">Back to the landscape</a></p>`; }
 
 function route() {
   const [, kind, id] = location.hash.replace(/^#/, "").split("/");
-  ({mdl: mdlView, company: companyView, firm: firmView}[kind] || overview)(id);
+  ({mdl: mdlView, company: companyView, firm: firmView, insights: insightsView}[kind] || overview)(id);
   window.scrollTo(0, 0);
   closeResults();
 }
@@ -434,6 +582,7 @@ q.addEventListener("keydown", e => {
 });
 box.addEventListener("click", () => { q.value = ""; });
 document.addEventListener("click", e => { if (!e.target.closest(".search")) closeResults(); });
+document.getElementById("asof").textContent = DATA.as_of;
 window.addEventListener("hashchange", route);
 route();
 </script>

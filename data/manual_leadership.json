@@ -1,0 +1,68 @@
+{
+  "_README": "Plaintiff leadership taken from each court's appointment order, for MDLs where CourtListener's archive has no attorney roles. The page uses this only when data/results/<mdl>.json (from leadership.py) doesn't exist. Roles: lead, liaison, executive, steering, settlement. Firms only; check the linked order for individual names.",
+  "afff_pfas": {
+    "source": "MDL 2873 court contact page, D.S.C.",
+    "url": "https://www.scd.uscourts.gov/mdl-2873/contact.asp",
+    "roles": {
+      "lead": ["Douglas & London", "Motley Rice", "Baron & Budd"],
+      "liaison": ["Motley Rice"],
+      "executive": ["Levin Sedran & Berman", "Hausfeld", "Madonna & Madonna", "Plevin & Gallucci", "Kelley Drye & Warren",
+                    "Levin Papantonio", "Weitz & Luxenberg", "Frazer PLC", "The Ferraro Law Firm",
+                    "Richardson Patrick Westbrook & Brickman", "Environmental Litigation Group",
+                    "Cossich Sumich Parsiola & Taylor", "Fears Nachawati", "Solomon Law Group", "Edelson PC",
+                    "Stag Liuzza", "SL Environmental Law Group", "Seeger Weiss", "Pawa Law Group",
+                    "Saltz Mongeluzzi & Bendesky", "Sher Edling", "Bell Legal Group", "Pritzker Levine",
+                    "Napoli Shkolnik", "The Hannon Law Firm", "Fegan Scott"],
+      "steering": ["Taft Stettinius & Hollister"]
+    }
+  },
+  "hair_relaxer": {
+    "source": "Order appointing plaintiffs' leadership committee, March 2023",
+    "url": "https://www.forthepeople.com/sites/default/files/2023-03/Order%20Granting%20Petition%20for%20Leadership%20Committee.pdf",
+    "roles": {
+      "lead": ["Ben Crump Law Firm", "Motley Rice", "DiCello Levitt", "Douglas & London"]
+    }
+  },
+  "depo_provera": {
+    "source": "Pretrial Order No. 18 (Mar. 16, 2025); leadership reappointed by PTO 31 (Mar. 20, 2026)",
+    "url": "https://www.flnd.uscourts.gov/sites/flnd/files/mdl/2025.03.16%20-%20325md3140%20-%20PTO%2018%20-%20%20Plaintiff%20and%20Defense%20Leadership%20Appointments.pdf",
+    "roles": {
+      "lead": ["Seeger Weiss", "Aylstock, Witkin, Kreis & Overholtz", "Weitz & Luxenberg"],
+      "liaison": ["Levin Papantonio"]
+    }
+  },
+  "glp1": {
+    "source": "Case Management Order No. 6",
+    "url": "https://www.paed.uscourts.gov/sites/paed/files/mdl-orders/24md3094_cm-ord_6.pdf",
+    "roles": {
+      "lead": ["Morgan & Morgan", "Seeger Weiss", "Wagstaff & Cartmell", "Motley Rice"],
+      "executive": ["Aylstock, Witkin, Kreis & Overholtz"]
+    }
+  },
+  "hernia_mesh": {
+    "source": "Case Management Order No. 3-B (Feb. 23, 2026); lists one co-lead only",
+    "url": "https://www.ohsd.uscourts.gov/sites/ohsd/files//18-md-2846%20CMO3-B.pdf",
+    "roles": {
+      "lead": ["The Lanier Law Firm"]
+    }
+  },
+  "powerport": {
+    "source": "Case Management Order No. 1 (Sept. 19, 2023)",
+    "url": "https://www.azd.uscourts.gov/sites/azd/files/23-03081-41.pdf",
+    "roles": {
+      "lead": ["Dickerson Oxton", "The Lanier Law Firm", "Ciresi Conlin"],
+      "liaison": ["Scout Law Group"],
+      "executive": ["Javerbaum Wurgaft Hicks Kahn Wikstrom & Sinins", "Holman Schiavone", "Ratzan Weissman & Boldt",
+                    "Langdon & Emison", "The Cochran Firm – Dallas", "Wagstaff & Cartmell", "Scott & Scott",
+                    "Laminack, Pirtle & Martines", "Berger Montague", "Balaban Law"]
+    }
+  },
+  "social_media": {
+    "source": "Case Management Orders No. 1 and No. 9",
+    "url": "https://cand.uscourts.gov/wp-content/uploads/cases-of-interest/InRe-SocialMedia-Adolescent-Addiction-Personal-Injury-Products-Liability-Litigation/MDL-Case-Mgmt-Order-No.-9-Adjustments-to-Plaintiffs-Leadership.pdf",
+    "roles": {
+      "lead": ["Lieff Cabraser Heimann & Bernstein", "Motley Rice"],
+      "settlement": ["Seeger Weiss"]
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+ "mdl": {
+  "mdl": 3004,
+  "pending": 6509,
+  "must_match": "paraquat",
+  "name": "Paraquat"
+ },
+ "docket": {
+  "id": 59815763,
+  "case": "IN RE: Paraquat Products Liability Litigation",
+  "court": "jpml",
+  "docket_number": "MDL No. 3004",
+  "date": "2021-04-07"
+ },
+ "firms": {
+  "wagstaff law firm": {
+   "display": "Wagstaff Law Firm, PC",
+   "roles": [
+    "executive"
+   ]
+  },
+  "watts guerra": {
+   "display": "WATTS GUERRA LLP",
+   "roles": [
+    "executive"
+   ]
+  },
+  "heniger garrison and davis": {
+   "display": "HENIGER GARRISON & DAVIS LLC",
+   "roles": [
+    "executive"
+   ]
+  },
+  "schneider wallace cottrell konecky": {
+   "display": "Schneider Wallace Cottrell Konecky LLP",
+   "roles": [
+    "executive"
+   ]
+  },
+  "torhoerman law": {
+   "display": "TORHOERMAN LAW LLC",
+   "roles": [
+    "executive"
+   ]
+  },
+  "cates law firm": {
+   "display": "The Cates Law Firm",
+   "roles": [
+    "executive"
+   ]
+  },
+  "beasley allen law firm": {
+   "display": "Beasley Allen Law Firm",
+   "roles": [
+    "executive"
+   ]
+  },
+  "levin papantonio et al": {
+   "display": "Levin, Papantonio, et al.",
+   "roles": [
+    "executive"
+   ]
+  },
+  "lamacchia law": {
+   "display": "LaMacchia Law, PC",
+   "roles": [
+    "executive"
+   ]
+  },
+  "nigh goldenberg raso and vaughn": {
+   "display": "Nigh Goldenberg Raso & Vaughn",
+   "roles": [
+    "executive"
+   ]
+  },
+  "weisman kennedy and berris": {
+   "display": "WEISMAN, KENNEDY & BERRIS",
+   "roles": [
+    "executive"
+   ]
+  },
+  "chaffin luhana": {
+   "display": "CHAFFIN LUHANA LLP",
+   "roles": [
+    "executive"
+   ]
+  },
+  "dicello levitt": {
+   "display": "DiCello Levitt LLP",
+   "roles": [
+    "executive"
+   ]
+  },
+  "levin papantonio rafferty proctor buchanan o'brien": {
+   "display": "Levin, Papantonio, Rafferty, Proctor, Buchanan, O'Brien",
+   "roles": [
+    "lead",
+    "liaison"
+   ]
+  },
+  "walkup melodia kelly and schoenberger": {
+   "display": "Walkup, Melodia, Kelly & Schoenberger",
+   "roles": [
+    "lead"
+   ]
+  },
+  "meyers and flowers": {
+   "display": "Meyers & Flowers, LLC",
+   "roles": [
+    "lead"
+   ]
+  }
+ }
+}

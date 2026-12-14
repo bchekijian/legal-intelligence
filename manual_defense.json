@@ -1,0 +1,38 @@
+{
+  "_README": "Defense counsel from court orders and news reports, for companies where CourtListener's archive has no attorney records. The page uses 'companies' only when data/results/defense_<company>.json doesn't exist. These have no case counts, so they're left out of the concentration view. 'mdl_defense_leadership' is court-appointed defense leadership for an MDL as a whole.",
+  "companies": {
+    "Novo Nordisk": {
+      "firms": ["DLA Piper"],
+      "source": "Bloomberg Government, GLP-1 MDL leadership report",
+      "url": "https://news.bgov.com/legal-ops-and-tech/ozempic-plaintiff-attorneys-led-by-morgan-morgan-seeger-weiss"
+    },
+    "Eli Lilly": {
+      "firms": ["Kirkland & Ellis", "Welsh & Recker", "Redgrave"],
+      "source": "Bloomberg Government, GLP-1 MDL leadership report",
+      "url": "https://news.bgov.com/legal-ops-and-tech/ozempic-plaintiff-attorneys-led-by-morgan-morgan-seeger-weiss"
+    },
+    "Snap": {
+      "firms": ["Munger, Tolles & Olson"],
+      "source": "Daily Journal, Jan. 2026 (Los Angeles coordinated social media trial)",
+      "url": "https://dailyjournal.com/articles/389435-snap-exits-first-teen-trial-while-key-rulings-steer-social-media-litigation"
+    },
+    "C.R. Bard (BD)": {
+      "firms": ["McCarter & English"],
+      "source": "Expert Institute, Lattanzio defense verdict in MDL 3081 (co-lead trial counsel)",
+      "url": "https://www.expertinstitute.com/resources/insights/bard-powerport-lattanzio-defense-verdict/"
+    }
+  },
+  "mdl_defense_leadership": {
+    "afff_pfas": {
+      "roles": {"lead": ["Williams & Connolly", "Jenner & Block"]},
+      "source": "Case Management Order No. 34",
+      "url": "https://www.scd.uscourts.gov/mdl-2873/orders/CMO%2034%20ECF%207754.pdf"
+    },
+    "depo_provera": {
+      "roles": {"lead": ["Williams & Connolly"]},
+      "note": "for Pfizer",
+      "source": "Case Management Order No. 4",
+      "url": "https://www.flnd.uscourts.gov/sites/flnd/files/mdl/2025.07.14%20-%20CMO%20No.%204%20-%20July%2011%2025%20CMC%204.pdf"
+    }
+  }
+}

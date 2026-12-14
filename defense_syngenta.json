@@ -1,0 +1,25 @@
+{
+ "party": "Syngenta",
+ "match": "syngenta",
+ "note": "Sample of up to 12 recent federal product-liability cases, 2015 onward.",
+ "source": "CourtListener RECAP; federal product-liability cases (nature of suit 365)",
+ "dockets": 18,
+ "firms": [
+  {
+   "firm": "Donovan Rose Nester, P.C.",
+   "dockets": 17
+  },
+  {
+   "firm": "Kirkland & Ellis - Washington DC",
+   "dockets": 17
+  },
+  {
+   "firm": "Kirkland & Ellis LLP - Chicago",
+   "dockets": 17
+  },
+  {
+   "firm": "Kirkland and Ellis LLP",
+   "dockets": 1
+  }
+ ]
+}

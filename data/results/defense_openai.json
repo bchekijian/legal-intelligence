@@ -1,0 +1,13 @@
+{
+ "party": "OpenAI",
+ "match": "openai",
+ "note": "Sample of up to 12 recent federal copyright cases, 2015 onward.",
+ "source": "CourtListener RECAP; federal product-liability cases (nature of suit 365)",
+ "dockets": 1,
+ "firms": [
+  {
+   "firm": "Morrison & Foerster LLP",
+   "dockets": 1
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "party": "Chevron",
+ "match": "chevron",
+ "note": "Sample of up to 12 recent federal product-liability cases, 2015 onward.",
+ "source": "CourtListener RECAP; federal product-liability cases (nature of suit 365)",
+ "dockets": 17,
+ "firms": [
+  {
+   "firm": "Husch Blackwell LLP - Kansas City",
+   "dockets": 17
+  },
+  {
+   "firm": "Jones Day",
+   "dockets": 17
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "mdl": {
+  "mdl": 3143,
+  "name": "OpenAI Copyright Infringement",
+  "must_match": "openai",
+  "pending": 26,
+  "total": 27,
+  "judge": "Sidney H. Stein",
+  "court": "S.D.N.Y.",
+  "as_of": "2026-12-01"
+ },
+ "docket": {
+  "id": 646469,
+  "case": "IN RE: OpenAI, Inc., Copyright Infringement Litigation",
+  "court": "jpml",
+  "docket_number": "MDL No. 3143",
+  "date": "2024-12-06"
+ },
+ "firms": {
+  "rothwell figg ernst and manbeck": {
+   "display": "Rothwell Figg Ernst & Manbeck, P.C.",
+   "roles": [
+    "lead"
+   ]
+  },
+  "susman godfrey": {
+   "display": "Susman Godfrey LLP",
+   "roles": [
+    "lead",
+    "liaison"
+   ]
+  },
+  "loevy and loevy": {
+   "display": "Loevy & Loevy",
+   "roles": [
+    "lead"
+   ]
+  },
+  "susman godfrey llp (tx)": {
+   "display": "Susman Godfrey LLP (TX)",
+   "roles": [
+    "lead"
+   ]
+  },
+  "klaris law": {
+   "display": "Klaris Law, PLLC",
+   "roles": [
+    "lead"
+   ]
+  }
+ }
+}

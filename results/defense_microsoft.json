@@ -1,0 +1,25 @@
+{
+ "party": "Microsoft",
+ "match": "microsoft",
+ "note": "Sample of up to 12 recent federal copyright cases, 2015 onward.",
+ "source": "CourtListener RECAP; federal product-liability cases (nature of suit 365)",
+ "dockets": 3,
+ "firms": [
+  {
+   "firm": "MORGAN LEWIS & BOCKIUS LLP (WA)",
+   "dockets": 1
+  },
+  {
+   "firm": "ORRICK HERRINGTON & SUTCLIFFE (NY)",
+   "dockets": 1
+  },
+  {
+   "firm": "ORRICK HERRINGTON & SUTCLIFFE (WA)",
+   "dockets": 1
+  },
+  {
+   "firm": "Orrick, Herrington & Sutcliffe LLP",
+   "dockets": 1
+  }
+ ]
+}

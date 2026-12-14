@@ -1,0 +1,135 @@
+{
+ "mdl": {
+  "mdl": 3047,
+  "name": "Social Media Adolescent Addiction",
+  "must_match": "social media",
+  "pending": 4738,
+  "total": 4925,
+  "judge": "Yvonne Gonzalez Rogers",
+  "court": "N.D. Cal.",
+  "as_of": "2026-12-01"
+ },
+ "docket": {
+  "id": 64871092,
+  "case": "IN RE: Social Media Adolescent Addiction/Personal Injury Products Liability Litigation",
+  "court": "jpml",
+  "docket_number": "MDL No. 3047",
+  "date": "2022-08-01"
+ },
+ "firms": {
+  "morgan and morgan mass tort dept": {
+   "display": "Morgan & Morgan Mass Tort Dept.",
+   "roles": [
+    "liaison"
+   ]
+  },
+  "beasley allen law firm": {
+   "display": "BEASLEY ALLEN CROW METHVIN PORTIS & MILES PC",
+   "roles": [
+    "liaison"
+   ]
+  },
+  "walsh law": {
+   "display": "Walsh Law PLLC",
+   "roles": [
+    "steering"
+   ]
+  },
+  "gibbs law group": {
+   "display": "Gibbs Law Group LLP",
+   "roles": [
+    "steering"
+   ]
+  },
+  "c a goldberg": {
+   "display": "C. A. Goldberg, PLLC",
+   "roles": [
+    "steering"
+   ]
+  },
+  "dicello levitt": {
+   "display": "DiCello Levitt LLP",
+   "roles": [
+    "steering"
+   ]
+  },
+  "levin papantonio rafferty proctor buchanan o'brien barr": {
+   "display": "Levin Papantonio Rafferty Proctor Buchanan O'Brien Barr",
+   "roles": [
+    "steering"
+   ]
+  },
+  "hach rose schirripa and cheverie": {
+   "display": "Hach Rose Schirripa & Cheverie LLP",
+   "roles": [
+    "steering"
+   ]
+  },
+  "weitz and luxenberg": {
+   "display": "Weitz & Luxenberg, PC",
+   "roles": [
+    "steering"
+   ]
+  },
+  "marsh law firm": {
+   "display": "Marsh Law Firm PLLC",
+   "roles": [
+    "steering"
+   ]
+  },
+  "simmons hanly conroy": {
+   "display": "Simmons Hanly Conroy",
+   "roles": [
+    "steering"
+   ]
+  },
+  "social media victims law center": {
+   "display": "Social Media Victims Law Center PLLC",
+   "roles": [
+    "steering"
+   ]
+  },
+  "levin sedran and berman": {
+   "display": "LEVIN SEDRAN & BERMAN",
+   "roles": [
+    "steering"
+   ]
+  },
+  "watts guerra": {
+   "display": "Watts Guerra LLP",
+   "roles": [
+    "steering"
+   ]
+  },
+  "baron and budd": {
+   "display": "Baron and Budd PC",
+   "roles": [
+    "steering"
+   ]
+  },
+  "carlson law firm": {
+   "display": "The Carlson Law Firm",
+   "roles": [
+    "steering"
+   ]
+  },
+  "aylstock witkin kreis and overholtz": {
+   "display": "AYLSTOCK WITKIN KREIS & OVERHOLTZ PLLC",
+   "roles": [
+    "steering"
+   ]
+  },
+  "lieff cabraser heimann and bernstein": {
+   "display": "LIEFF CABRASER HEIMANN & BERNSTEIN LLP",
+   "roles": [
+    "lead"
+   ]
+  },
+  "motley rice": {
+   "display": "Motley Rice LLC",
+   "roles": [
+    "lead"
+   ]
+  }
+ }
+}

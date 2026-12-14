@@ -1,0 +1,21 @@
+{
+ "party": "Meta",
+ "match": "meta platforms|facebook|instagram",
+ "note": "Sample of up to 12 recent federal product-liability cases, 2015 onward.",
+ "source": "CourtListener RECAP; federal product-liability cases (nature of suit 365)",
+ "dockets": 2,
+ "firms": [
+  {
+   "firm": "Cleary Gottlieb Steen & Hamilton LLP",
+   "dockets": 2
+  },
+  {
+   "firm": "Cooley LLP",
+   "dockets": 2
+  },
+  {
+   "firm": "Dunn Isaacson Rhee LLP",
+   "dockets": 2
+  }
+ ]
+}

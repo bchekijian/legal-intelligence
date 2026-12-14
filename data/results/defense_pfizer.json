@@ -1,0 +1,25 @@
+{
+ "party": "Pfizer",
+ "match": "pfizer|pharmacia|upjohn",
+ "note": "Sample of up to 12 recent federal product-liability cases, 2015 onward.",
+ "source": "CourtListener RECAP; federal product-liability cases (nature of suit 365)",
+ "dockets": 13,
+ "firms": [
+  {
+   "firm": "JONES WALKER LLP - PENSACOLA FL",
+   "dockets": 12
+  },
+  {
+   "firm": "WILLIAMS & CONNOLY LLP - WASHINGTON DC",
+   "dockets": 12
+  },
+  {
+   "firm": "Huber, Thomas, LLP",
+   "dockets": 1
+  },
+  {
+   "firm": "Irwin Fritchie Urquhart & Moore LLC",
+   "dockets": 1
+  }
+ ]
+}
